@@ -9,8 +9,9 @@
       <div class="collection-header">
         <h1 style="{% if section.settings.title_color != blank %}color: {{ section.settings.title_color }};{% endif %}">{{ collection.title }}</h1>
         {% if collection.description != blank and section.settings.show_description %}
-          <p style="color: var(--color-text-light); margin-top: 0.5rem;">{{ collection.description }}</p>
+          <div class="collection-description">{{ collection.description }}</div>
         {% endif %}
+        {% render 'collection-geo-content', collection: collection, placement: 'top' %}
       </div>
     {% endif %}
 
@@ -36,6 +37,8 @@
     {% if collection.products.size == 0 %}
       <p style="text-align:center; color: var(--color-text-light); padding: 3rem 0;">{{ section.settings.empty_text | default: 'No products in this collection yet.' }}</p>
     {% endif %}
+
+    {% render 'collection-geo-content', collection: collection, placement: 'bottom' %}
   </div>
 </section>
 
@@ -45,6 +48,25 @@
 .breadcrumbs a:hover { color: #111111; }
 .breadcrumb-sep { margin: 0 0.4rem; color: #ccc; }
 .breadcrumb-current { color: #111111; font-weight: 500; }
+.collection-description {
+  color: var(--color-text-light);
+  line-height: 1.7;
+  margin-top: 0.5rem;
+  max-width: 760px;
+}
+.collection-description p {
+  margin: 0.35rem 0 0;
+}
+.collection-geo-intro {
+  color: var(--color-text-light);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  margin-top: 0.75rem;
+  max-width: 760px;
+}
+.collection-geo-intro p {
+  margin: 0.25rem 0 0;
+}
 </style>
 
 {% schema %}

@@ -4,12 +4,16 @@
     <div class="products-grid" style="grid-template-columns: repeat({{ section.settings.columns_desktop }}, 1fr);">
       {% for collection in collections %}
         {% unless collection.handle == 'frontpage' %}
+          {%- assign collection_card_alt = collection.image.alt | default: '' | strip -%}
+          {%- if collection_card_alt == blank -%}
+            {%- assign collection_card_alt = collection.title | append: ' handmade leather gifts by VIOLA' -%}
+          {%- endif -%}
           <div class="product-card animate-on-scroll">
             <a href="{{ collection.url }}" class="product-card-img">
               {% if collection.image %}
-                <img src="{{ collection.image | image_url: width: 600 }}" alt="{{ collection.title | escape }}" loading="lazy">
+                <img src="{{ collection.image | image_url: width: 600 }}" alt="{{ collection_card_alt | escape }}" loading="lazy">
               {% elsif collection.products.first.featured_image %}
-                <img src="{{ collection.products.first.featured_image | image_url: width: 600 }}" alt="{{ collection.title | escape }}" loading="lazy">
+                <img src="{{ collection.products.first.featured_image | image_url: width: 600 }}" alt="{{ collection_card_alt | escape }}" loading="lazy">
               {% endif %}
             </a>
             <div class="product-card-body">

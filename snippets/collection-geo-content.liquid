@@ -1,0 +1,101 @@
+{%- liquid
+  assign seo_intro = collection.metafields.custom.seo_intro
+  assign buying_guide = collection.metafields.custom.buying_guide
+  assign gift_use_cases = collection.metafields.custom.gift_use_cases
+  assign material_notes = collection.metafields.custom.material_notes
+  assign personalization_notes = collection.metafields.custom.personalization_notes
+  assign related_gift_pages = collection.metafields.custom.related_gift_pages
+  assign bottom_seo_content = collection.metafields.custom.bottom_seo_content
+-%}
+
+{%- if placement == 'top' -%}
+  {%- if seo_intro != blank -%}
+    <div class="collection-geo-intro">
+      {{ seo_intro | metafield_tag }}
+    </div>
+  {%- endif -%}
+{%- elsif placement == 'bottom' -%}
+  {%- if buying_guide != blank
+    or gift_use_cases != blank
+    or personalization_notes != blank
+    or material_notes != blank
+    or related_gift_pages != blank
+    or bottom_seo_content != blank
+  -%}
+    <div class="collection-geo-content" aria-label="Collection guide">
+      {%- if buying_guide != blank -%}
+        <div class="collection-geo-item">
+          <h2>Why choose this collection</h2>
+          {{ buying_guide | metafield_tag }}
+        </div>
+      {%- endif -%}
+
+      {%- if gift_use_cases != blank -%}
+        <div class="collection-geo-item">
+          <h2>Best for</h2>
+          {{ gift_use_cases | metafield_tag }}
+        </div>
+      {%- endif -%}
+
+      {%- if personalization_notes != blank -%}
+        <div class="collection-geo-item">
+          <h2>Personalization options</h2>
+          {{ personalization_notes | metafield_tag }}
+        </div>
+      {%- endif -%}
+
+      {%- if material_notes != blank -%}
+        <div class="collection-geo-item">
+          <h2>Material & craftsmanship</h2>
+          {{ material_notes | metafield_tag }}
+        </div>
+      {%- endif -%}
+
+      {%- if related_gift_pages != blank -%}
+        <div class="collection-geo-item">
+          <h2>Gift ideas from this collection</h2>
+          {{ related_gift_pages | metafield_tag }}
+        </div>
+      {%- endif -%}
+
+      {%- if bottom_seo_content != blank -%}
+        <div class="collection-geo-item">
+          {{ bottom_seo_content | metafield_tag }}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <style>
+      .collection-geo-content {
+        margin-top: 2rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--color-border);
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem 1.5rem;
+      }
+      .collection-geo-item {
+        color: var(--color-text-light);
+        font-size: 0.92rem;
+        line-height: 1.7;
+      }
+      .collection-geo-item h2 {
+        margin: 0 0 0.25rem;
+        color: var(--color-text);
+        font-family: var(--font-heading);
+        font-size: 1rem;
+        font-weight: 700;
+      }
+      .collection-geo-content p,
+      .collection-geo-content ul,
+      .collection-geo-content ol {
+        margin: 0.25rem 0 0;
+      }
+      @media (max-width: 768px) {
+        .collection-geo-content {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  {%- endif -%}
+{%- endif -%}

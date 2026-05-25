@@ -202,3 +202,37 @@
   }
   </script>
 {%- endif -%}
+
+{%- if current_template == 'collection' and collection != blank and collection.products.size > 0 -%}
+  {%- assign collection_description = collection.description | strip_html | strip_newlines | strip -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": {{ collection.url | prepend: viola_site_url | append: '#collection' | json }},
+    "name": {{ collection.title | json }},
+    "url": {{ collection.url | prepend: viola_site_url | json }},
+    {%- if collection_description != blank -%}
+      "description": {{ collection_description | truncate: 5000 | json }},
+    {%- endif -%}
+    "isPartOf": {
+      "@id": {{ viola_site_url | append: '/#website' | json }}
+    },
+    "mainEntity": {
+      "@type": "ItemList",
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "numberOfItems": {{ collection.products.size | json }},
+      "itemListElement": [
+        {%- for collection_product in collection.products limit: 24 -%}
+          {
+            "@type": "ListItem",
+            "position": {{ forloop.index | json }},
+            "name": {{ collection_product.title | json }},
+            "url": {{ collection_product.url | prepend: viola_site_url | json }}
+          }{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]
+    }
+  }
+  </script>
+{%- endif -%}
