@@ -8,10 +8,14 @@
 <div class="product-card" data-product-id="{{ product.id }}">
   <a href="{{ product.url }}" class="product-card-img">
     {% if product.featured_image %}
+      {%- assign card_image_alt = product.featured_image.alt | default: '' | strip -%}
+      {%- if card_image_alt == blank -%}
+        {%- assign card_image_alt = product.title | append: ' handmade leather gift by VIOLA' -%}
+      {%- endif -%}
       <img
         class="card-main-img"
         src="{{ product.featured_image | image_url: width: 600 }}"
-        alt="{{ product.title | escape }}"
+        alt="{{ card_image_alt | escape }}"
         loading="lazy"
         width="600"
         height="600"
@@ -24,7 +28,11 @@
     {%- for variant in product.variants -%}
       {%- unless preloaded_colors contains variant.option1 -%}
         {%- if variant.featured_image -%}
-          <img src="{{ variant.featured_image | image_url: width: 600 }}" alt="">
+          {%- assign preload_alt = variant.featured_image.alt | default: '' | strip -%}
+          {%- if preload_alt == blank -%}
+            {%- assign preload_alt = product.title | append: ' handmade leather gift by VIOLA' -%}
+          {%- endif -%}
+          <img src="{{ variant.featured_image | image_url: width: 600 }}" alt="{{ preload_alt | escape }}">
           {%- assign preloaded_colors = preloaded_colors | append: variant.option1 | append: '||' -%}
         {%- endif -%}
       {%- endunless -%}

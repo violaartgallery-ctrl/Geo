@@ -18,8 +18,12 @@
           <div class="pg-carousel">
             <div class="pg-track">
               {% for image in product.images %}
+                {%- assign product_image_alt = image.alt | default: '' | strip -%}
+                {%- if product_image_alt == blank -%}
+                  {%- assign product_image_alt = product.title | append: ' handmade leather gift by VIOLA' -%}
+                {%- endif -%}
                 <div class="pg-slide {% if forloop.first %}active{% endif %}">
-                  <img src="{{ image | image_url: width: 900 }}" alt="{{ product.title | escape }} - {{ forloop.index }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+                  <img src="{{ image | image_url: width: 900 }}" alt="{{ product_image_alt | escape }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
                 </div>
               {% endfor %}
             </div>
@@ -48,8 +52,12 @@
         {% if product.images.size > 1 and section.settings.show_thumbnails %}
           <div class="product-thumbnails">
             {% for image in product.images %}
+              {%- assign product_thumb_alt = image.alt | default: '' | strip -%}
+              {%- if product_thumb_alt == blank -%}
+                {%- assign product_thumb_alt = product.title | append: ' handmade leather gift by VIOLA' -%}
+              {%- endif -%}
               <button data-slide="{{ forloop.index0 }}" class="{% if forloop.first %}active{% endif %}" aria-label="View image {{ forloop.index }}">
-                <img src="{{ image | image_url: width: 120 }}" alt="{{ product.title | escape }}" loading="lazy">
+                <img src="{{ image | image_url: width: 120 }}" alt="{{ product_thumb_alt | escape }}" loading="lazy">
               </button>
             {% endfor %}
           </div>
@@ -84,6 +92,7 @@
               {% if product.description != blank %}
                 <div class="product-description" {{ block.shopify_attributes }}>{{ product.description }}</div>
               {% endif %}
+              {% render 'product-geo-content', product: product %}
 
             {%- when 'note_box' -%}
               {%- assign show_note = false -%}

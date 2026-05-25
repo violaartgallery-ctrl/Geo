@@ -10,6 +10,8 @@
 
   {% if page_description %}
     <meta name="description" content="{{ page_description | escape }}">
+  {% elsif template.name == 'product' and product != blank %}
+    <meta name="description" content="Explore {{ product.title | escape }} by VIOLA, a handmade leather product crafted in Egypt for everyday use, personalization, and meaningful gifting.">
   {% endif %}
 
   <link rel="canonical" href="{{ canonical_url }}">

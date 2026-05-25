@@ -1,0 +1,102 @@
+{%- liquid
+  assign short_intro = product.metafields.custom.short_intro
+  assign gift_positioning = product.metafields.custom.gift_positioning
+  assign personalization_options = product.metafields.custom.personalization_options
+  assign material_craftsmanship = product.metafields.custom.material_craftsmanship
+  assign everyday_use_benefits = product.metafields.custom.everyday_use_benefits
+  assign box_contents = product.metafields.custom.box_contents
+  assign target_audience = product.metafields.custom.target_audience
+  assign occasion = product.metafields.custom.occasion
+-%}
+
+{%- if short_intro != blank
+  or gift_positioning != blank
+  or personalization_options != blank
+  or material_craftsmanship != blank
+  or everyday_use_benefits != blank
+  or box_contents != blank
+  or target_audience != blank
+  or occasion != blank
+-%}
+  <div class="product-geo-content" aria-label="Product details">
+    {%- if short_intro != blank -%}
+      <div class="product-geo-intro">
+        {{ short_intro | metafield_tag }}
+      </div>
+    {%- endif -%}
+
+    {%- if gift_positioning != blank -%}
+      <div class="product-geo-item">
+        <h2>Why it makes a meaningful gift</h2>
+        {{ gift_positioning | metafield_tag }}
+      </div>
+    {%- endif -%}
+
+    {%- if personalization_options != blank -%}
+      <div class="product-geo-item">
+        <h2>Personalization options</h2>
+        {{ personalization_options | metafield_tag }}
+      </div>
+    {%- endif -%}
+
+    {%- if material_craftsmanship != blank -%}
+      <div class="product-geo-item">
+        <h2>Material & craftsmanship</h2>
+        {{ material_craftsmanship | metafield_tag }}
+      </div>
+    {%- endif -%}
+
+    {%- if everyday_use_benefits != blank -%}
+      <div class="product-geo-item">
+        <h2>Everyday use benefits</h2>
+        {{ everyday_use_benefits | metafield_tag }}
+      </div>
+    {%- endif -%}
+
+    {%- if box_contents != blank -%}
+      <div class="product-geo-item">
+        <h2>What's included</h2>
+        {{ box_contents | metafield_tag }}
+      </div>
+    {%- endif -%}
+
+    {%- if target_audience != blank or occasion != blank -%}
+      <div class="product-geo-item">
+        <h2>Best for</h2>
+        {%- if target_audience != blank -%}
+          {{ target_audience | metafield_tag }}
+        {%- endif -%}
+        {%- if occasion != blank -%}
+          {{ occasion | metafield_tag }}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <style>
+    .product-geo-content {
+      margin: 1.1rem 0;
+      padding-top: 0.35rem;
+      border-top: 1px solid var(--color-border);
+    }
+    .product-geo-intro,
+    .product-geo-item {
+      margin-top: 0.85rem;
+      color: var(--color-text-light);
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+    .product-geo-item h2 {
+      margin: 0 0 0.25rem;
+      color: var(--color-text);
+      font-family: var(--font-heading);
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+    .product-geo-content p,
+    .product-geo-content ul,
+    .product-geo-content ol {
+      margin: 0.25rem 0 0;
+    }
+  </style>
+{%- endif -%}
