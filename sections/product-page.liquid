@@ -93,6 +93,7 @@
                 <div class="product-description" {{ block.shopify_attributes }}>{{ product.description }}</div>
               {% endif %}
               {% render 'product-geo-content', product: product %}
+              {% render 'product-faq', product: product %}
 
             {%- when 'note_box' -%}
               {%- assign show_note = false -%}

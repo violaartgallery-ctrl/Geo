@@ -236,3 +236,49 @@
   }
   </script>
 {%- endif -%}
+
+{%- if current_template == 'product' and product != blank -%}
+  {%- assign product_faq_count = 0 -%}
+  {%- for i in (1..6) -%}
+    {%- liquid
+      assign question_key = 'faq_' | append: i | append: '_question'
+      assign answer_key = 'faq_' | append: i | append: '_answer'
+      assign faq_question = product.metafields.custom[question_key]
+      assign faq_answer = product.metafields.custom[answer_key]
+      if faq_question != blank and faq_answer != blank
+        assign product_faq_count = product_faq_count | plus: 1
+      endif
+    -%}
+  {%- endfor -%}
+  {%- if product_faq_count > 0 -%}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- assign rendered_product_faq = 0 -%}
+        {%- for i in (1..6) -%}
+          {%- liquid
+            assign question_key = 'faq_' | append: i | append: '_question'
+            assign answer_key = 'faq_' | append: i | append: '_answer'
+            assign faq_question = product.metafields.custom[question_key]
+            assign faq_answer = product.metafields.custom[answer_key]
+          -%}
+          {%- if faq_question != blank and faq_answer != blank -%}
+            {%- assign rendered_product_faq = rendered_product_faq | plus: 1 -%}
+            {%- unless rendered_product_faq == 1 -%},{%- endunless -%}
+            {
+              "@type": "Question",
+              "name": {{ faq_question | metafield_text | strip | json }},
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": {{ faq_answer | metafield_text | strip | json }}
+              }
+            }
+          {%- endif -%}
+        {%- endfor -%}
+      ]
+    }
+    </script>
+  {%- endif -%}
+{%- endif -%}

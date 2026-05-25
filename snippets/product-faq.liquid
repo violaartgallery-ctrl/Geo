@@ -1,0 +1,79 @@
+{%- liquid
+  assign faq_count = 0
+  for i in (1..6)
+    assign question_key = 'faq_' | append: i | append: '_question'
+    assign answer_key = 'faq_' | append: i | append: '_answer'
+    assign faq_question = product.metafields.custom[question_key]
+    assign faq_answer = product.metafields.custom[answer_key]
+    if faq_question != blank and faq_answer != blank
+      assign faq_count = faq_count | plus: 1
+    endif
+  endfor
+-%}
+
+{%- if faq_count > 0 -%}
+  <section class="product-faq" aria-label="Product questions">
+    <h2>Helpful questions</h2>
+    <div class="product-faq__list">
+      {%- for i in (1..6) -%}
+        {%- liquid
+          assign question_key = 'faq_' | append: i | append: '_question'
+          assign answer_key = 'faq_' | append: i | append: '_answer'
+          assign faq_question = product.metafields.custom[question_key]
+          assign faq_answer = product.metafields.custom[answer_key]
+        -%}
+        {%- if faq_question != blank and faq_answer != blank -%}
+          <details class="product-faq__item">
+            <summary>{{ faq_question | metafield_text }}</summary>
+            <div class="product-faq__answer">
+              {{ faq_answer | metafield_tag }}
+            </div>
+          </details>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </section>
+
+  <style>
+    .product-faq {
+      margin: 1.25rem 0;
+      padding-top: 1rem;
+      border-top: 1px solid var(--color-border);
+    }
+    .product-faq h2 {
+      margin: 0 0 0.75rem;
+      color: var(--color-text);
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .product-faq__list {
+      display: grid;
+      gap: 0.65rem;
+    }
+    .product-faq__item {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      padding: 0.8rem 0.9rem;
+    }
+    .product-faq__item summary {
+      color: var(--color-text);
+      cursor: pointer;
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .product-faq__answer {
+      color: var(--color-text-light);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-top: 0.45rem;
+    }
+    .product-faq__answer p,
+    .product-faq__answer ul,
+    .product-faq__answer ol {
+      margin: 0.25rem 0 0;
+    }
+  </style>
+{%- endif -%}
