@@ -1,0 +1,175 @@
+{% schema %}
+{
+  "name": "🔥 Animated Text Slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_part1",
+      "label": "First Part",
+      "default": "🔥 Orders Above 1.000£"
+    },
+    {
+      "type": "text",
+      "id": "text_part2",
+      "label": "Second Part",
+      "default": "Get FREE SHIPPING!"
+    },
+    {
+      "type": "color",
+      "id": "main_color",
+      "label": "Background Color",
+      "default": "#d40000"
+    },
+    {
+      "type": "color",
+      "id": "text_part1_color",
+      "label": "Text Part 1 Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_part2_color",
+      "label": "Text Part 2 Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "separator_color",
+      "label": "Separator Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "min": 5,
+      "max": 30,
+      "step": 1,
+      "unit": "s",
+      "label": "Animation Speed (lower = faster)",
+      "default": 15
+    },
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "Direction",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top Spacing",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom Spacing",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 15
+    }
+  ],
+  "presets": [
+    {
+      "name": "🔥 Animated Text Slider",
+      "category": "Custom sections"
+    }
+  ]
+}
+{% endschema %}
+
+<section
+  class="rival-ticker"
+  style="
+    --main-color: {{ section.settings.main_color }};
+    --text1-color: {{ section.settings.text_part1_color }};
+    --text2-color: {{ section.settings.text_part2_color }};
+    --sep-color: {{ section.settings.separator_color }};
+    --speed: {{ section.settings.speed }}s;
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  "
+  aria-label="Promotional ticker"
+>
+  <div class="ticker-wrapper">
+    <div class="ticker-line" data-direction="{{ section.settings.direction }}">
+      {% for i in (1..6) %}
+        <span class="ticker-item">
+          <span class="part1">{{ section.settings.text_part1 }}</span>
+          <span class="separator" aria-hidden="true">|</span>
+          <span class="part2">{{ section.settings.text_part2 }}</span>
+        </span>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+.rival-ticker {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  background: var(--main-color);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ticker-wrapper {
+  position: relative;
+  display: flex;
+}
+
+.ticker-line {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  animation: scroll var(--speed) linear infinite;
+  font-size: 16px;
+  will-change: transform;
+}
+
+.ticker-line[data-direction="right"] {
+  animation-direction: reverse;
+}
+
+.ticker-item {
+  padding: 0 50px;
+  display: inline-block;
+}
+
+/* Per-part colors */
+.part1 { color: var(--text1-color); }
+.part2 { color: var(--text2-color); }
+
+/* Separator color and slight opacity for visual balance */
+.separator {
+  margin: 0 15px;
+  color: var(--sep-color);
+  opacity: 0.85;
+}
+
+/* Keyframes: move left by 50% of the full width to create continuous loop */
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Smooth rendering */
+.rival-ticker {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+</style>

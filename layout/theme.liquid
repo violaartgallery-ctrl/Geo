@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code }}" dir="{{ request.locale.iso_code | slice: 0, 2 | replace: 'ar', 'rtl' | replace: 'en', 'ltr' }}">
+<head>
+  <meta name="google-site-verification" content="3hJ1qgQaHPz0pN-ESbbZAo86MoaEuZfaNx2dDGoH0bs" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <title>{{ page_title }}{% unless page_title contains shop.name %} — {{ shop.name }}{% endunless %}</title>
+
+  {% if page_description %}
+    <meta name="description" content="{{ page_description | escape }}">
+  {% endif %}
+
+  <link rel="canonical" href="{{ canonical_url }}">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  {{ 'theme-premium.css' | asset_url | stylesheet_tag }}
+
+  {{ content_for_header }}
+
+  <style>
+    :root {
+      --color-primary: {{ settings.color_primary | default: '#111111' }};
+      --color-accent: {{ settings.color_accent | default: '#111111' }};
+      --color-bg: {{ settings.color_bg | default: '#ffffff' }};
+      --color-text: {{ settings.color_text | default: '#111111' }};
+      --color-text-light: #888888;
+      --color-border: #e0e0e0;
+      --color-surface: #f5f5f5;
+      --font-heading: '{{ settings.font_heading | default: "Cairo" }}', sans-serif;
+      --font-body: '{{ settings.font_body | default: "Inter" }}', 'Cairo', sans-serif;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -1px rgba(0,0,0,0.04);
+      --shadow-lg: 0 10px 25px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.04);
+      --shadow-xl: 0 20px 40px -5px rgba(0,0,0,0.1);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  </style>
+</head>
+<body class="template-{{ template.name | handle }}{% if template.suffix %} template-{{ template.name }}-{{ template.suffix }}{% endif %}">
+
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  {% section 'header' %}
+
+  <main id="main-content" role="main">
+    {{ content_for_layout }}
+  </main>
+
+  {% section 'footer' %}
+
+  {% render 'telegraph-location-selector' %}
+  <script src="{{ 'theme-premium.js' | asset_url }}" defer></script>
+</body>
+</html>

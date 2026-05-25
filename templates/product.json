@@ -1,0 +1,159 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main-product": {
+      "type": "product-page",
+      "blocks": {
+        "b_title": {
+          "type": "title",
+          "settings": {}
+        },
+        "b_price": {
+          "type": "price",
+          "settings": {}
+        },
+        "b_variants": {
+          "type": "variant_picker",
+          "settings": {}
+        },
+        "b_quantity": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "b_customization": {
+          "type": "customization",
+          "settings": {
+            "rules": "lines-wallet | text: برا يمين تحت في الطرف, برا شمال تحت في الطرف, جوا يمين, جوا شمال | image: صورة الطبعة\ndecorated-wallet-1 | text: جوا يمين, جوا شمال | image: صورة الطبعة\nwallet-1 | text: برا يمين, برا شمال, جوا يمين, جوا شمال | image: صورة الطبعة\ngift-purse-box | text: كتابه علي المنتج\ngift-flip-box | text: كتابه علي المنتج\ndecorated-wallet-with-transparent-pocket-gift-box-bundle | text: جوا يمين, جوا شمال, كتابه علي البوكس | image: صورة الطبعة\nwallet-with-transparent-pocket-gift-box-bundle | text: برا يمين, برا شمال, جوا يمين, جوا شمال, كتابه علي البوكس | image: صورة الطبعة\nlines-wallet-with-transparent-pocket-gift-box-bundle | text: برا يمين في الطرف في الطرف, برا شمال في الطرف في الطرف, جوا يمين, جوا شمال, كتابه علي البوكس | image: صورة الطبعة | fee: 0 | limit: 2\nlines-wallet-photo-keychain-gift-box-bundle | text: برا يمين في الطرف, برا شمال في الطرف, جوا يمين, جوا شمال, كتابه علي البوكس | image: صورة الطبعة | fee: 0 | limit: 2\ndecorated-wallet-photo-keychain-gift-box-bundle | text: جوا يمين, جوا شمال, كتابه علي البوكس | image: صورة الطبعة | fee: 0 | limit: 2\nmandela-purse-photo-keychain-gift-box-bundle | text: جوا المنتج, كتابه علي البوكس | image: صورة الطبعة | fee: 0 | limit: 2\npurse-photo-keychain-gift-box-bundle | text: جوا, برا, كتابه علي البوكس | image: صورة الطبعة | fee: 0 | limit: 2\nwallet-gift-box-bundle-1 | text: برا يمين, برا شمال, جوا يمين, جوا شمال, كتابه علي البوكس | image: صورة الطبعة | fee: 0 | limit: 2\ncover-passport | text: برا يمين, برا شمال, جوا شمال | image: صورة الطبعة\ndecorated-cover-passport | text: جوا شمال | image: صورة الطبعة\nmandela-purse | text: جوا\npurse | text: برا, جوا\nphoto-keychain | image: صورة الطبعة | fee: 0 | limit: 2",
+            "photo_fee_variant_id": "54003265929508",
+            "photo_fee_amount": 30,
+            "eyebrow": "تخصيص المنتج",
+            "heading": "اكتب تفاصيل الحفر علي المنتج",
+            "optional_label": "اختياري",
+            "help_text": "اختار المكان اللي تحب تضيف عليه كتابة أو صورة، وسيتم إرسال التفاصيل مع الطلب.",
+            "text_placeholder": "اكتب النص هنا",
+            "file_label": "ارفع الصورة",
+            "image_eyebrow": "طباعة الصور",
+            "image_heading": "ارفع صور الطباعة",
+            "image_help_text": "ارفع الصورة أو الصور المطلوبة للطباعة، ويمكنك اختيار أكثر من صورة وسيتم إرسالها مع الطلب.",
+            "photo_fee_note": "تكلفة طباعة الصورة الواحدة 30 ج",
+            "file_hint": "PNG أو JPG",
+            "max_text_length": 60
+          }
+        },
+        "b_buttons": {
+          "type": "buy_buttons",
+          "settings": {}
+        },
+        "b_trust": {
+          "type": "trust_badges",
+          "settings": {}
+        },
+        "b_description": {
+          "type": "description",
+          "settings": {}
+        },
+        "b_share": {
+          "type": "share",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b_title",
+        "b_price",
+        "b_variants",
+        "b_quantity",
+        "b_customization",
+        "b_buttons",
+        "b_trust",
+        "b_description",
+        "b_share"
+      ],
+      "settings": {
+        "image_position": "left",
+        "show_thumbnails": true,
+        "atc_text": "Add to Cart",
+        "atc_bg": "#646464",
+        "show_buy_now": true,
+        "buy_now_text": "Buy Now",
+        "buy_now_bg": "",
+        "sold_out_text": "Sold Out",
+        "title_color": "",
+        "price_color": "",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "1776219309d10845f3": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_CWzEMN": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "real_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        },
+        "gsc_instagram_feed_instafeed_ei9RFV": {
+          "type": "shopify://apps/gsc-instagram-feed/blocks/instafeed/96970b1b-b770-454f-b16b-51f47e1aa4ed",
+          "settings": {
+            "widget_id": "GSC-qdvCXUhUNWPmiMJ"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_CWzEMN",
+        "gsc_instagram_feed_instafeed_ei9RFV"
+      ],
+      "settings": {}
+    },
+    "instagram-feed": {
+      "type": "instagram-feed",
+      "disabled": true,
+      "settings": {
+        "title": "Follow us on Instagram",
+        "title_size": 28,
+        "title_color": "",
+        "subtitle": "Join our community for daily inspiration and a closer look at our creations",
+        "subtitle_color": "",
+        "columns_desktop": 5,
+        "columns_mobile": 2,
+        "aspect_ratio": "9/16",
+        "card_gap": 12,
+        "card_radius": 12,
+        "max_width": 1050,
+        "enable_hover": true,
+        "hover_lift": 3,
+        "shadow_y": 2,
+        "shadow_blur": 8,
+        "shadow_opacity": 8,
+        "show_arrows": true,
+        "show_button": true,
+        "button_text": "Visit Instagram",
+        "button_link": "",
+        "button_bg": "#000000",
+        "button_color": "#ffffff",
+        "button_radius": 12,
+        "button_margin_top": 12,
+        "bg_color": "#ffffff",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "side_padding": 20
+      }
+    }
+  },
+  "order": [
+    "main-product",
+    "1776219309d10845f3",
+    "instagram-feed"
+  ]
+}

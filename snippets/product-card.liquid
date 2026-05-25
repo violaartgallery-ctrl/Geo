@@ -1,0 +1,149 @@
+{%- comment -%}
+  Product Card — ALL variant options on card.
+  Color circles + size/pattern pills + Add to Cart + Buy Now.
+{%- endcomment -%}
+
+{%- assign card_variant = product.selected_or_first_available_variant -%}
+
+<div class="product-card" data-product-id="{{ product.id }}">
+  <a href="{{ product.url }}" class="product-card-img">
+    {% if product.featured_image %}
+      <img
+        class="card-main-img"
+        src="{{ product.featured_image | image_url: width: 600 }}"
+        alt="{{ product.title | escape }}"
+        loading="lazy"
+        width="600"
+        height="600"
+      >
+    {% endif %}
+  </a>
+  {%- comment -%} Preload one image per color for instant swap {%- endcomment -%}
+  <div style="display:none;" aria-hidden="true">
+    {%- assign preloaded_colors = '' -%}
+    {%- for variant in product.variants -%}
+      {%- unless preloaded_colors contains variant.option1 -%}
+        {%- if variant.featured_image -%}
+          <img src="{{ variant.featured_image | image_url: width: 600 }}" alt="">
+          {%- assign preloaded_colors = preloaded_colors | append: variant.option1 | append: '||' -%}
+        {%- endif -%}
+      {%- endunless -%}
+    {%- endfor -%}
+  </div>
+
+  <div class="product-card-body">
+    <a href="{{ product.url }}">
+      <div class="product-card-title">{{ product.title }}</div>
+    </a>
+
+    {% if product.variants.size > 1 %}
+      <div class="card-options-wrap">
+        {% for product_option in product.options_with_values %}
+          {%- assign opt_lower = product_option.name | downcase -%}
+
+          <div class="card-option-group" data-card-option-index="{{ forloop.index0 }}">
+            <div class="card-option-label">{{ product_option.name }}</div>
+
+            {% if opt_lower contains 'color' or opt_lower contains 'colour' %}
+              <div class="card-img-swatches">
+                {% for val in product_option.values %}
+                  {%- assign swatch_src = '' -%}
+                  {%- assign swatch_main = '' -%}
+                  {%- for variant in product.variants -%}
+                    {%- if variant.option1 == val and swatch_src == '' -%}
+                      {%- if variant.featured_image -%}
+                        {%- assign swatch_src = variant.featured_image | image_url: width: 80 -%}
+                        {%- assign swatch_main = variant.featured_image | image_url: width: 600 -%}
+                      {%- endif -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                  {%- comment -%} Fallback: use variant image via img_url filter {%- endcomment -%}
+                  {%- if swatch_src == '' -%}
+                    {%- for variant in product.variants -%}
+                      {%- if variant.option1 == val and swatch_src == '' -%}
+                        {%- if variant.image -%}
+                          {%- assign swatch_src = variant.image.src | image_url: width: 80 -%}
+                          {%- assign swatch_main = variant.image.src | image_url: width: 600 -%}
+                        {%- endif -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                  {%- endif -%}
+
+                  {%- assign clr = val | downcase | strip -%}
+                  {%- assign bg = '#888' -%}
+                  {%- if clr == 'black' -%}{%- assign bg = '#1a1a1a' -%}
+                  {%- elsif clr == 'maroon' -%}{%- assign bg = '#800000' -%}
+                  {%- elsif clr == 'dark brown' -%}{%- assign bg = '#3e2723' -%}
+                  {%- elsif clr == 'brown' -%}{%- assign bg = '#6d4c41' -%}
+                  {%- elsif clr == 'havan' -%}{%- assign bg = '#c8a96e' -%}
+                  {%- elsif clr == 'dark navy' -%}{%- assign bg = '#1a237e' -%}
+                  {%- elsif clr == 'royal green' -%}{%- assign bg = '#1b5e20' -%}
+                  {%- elsif clr == 'green' -%}{%- assign bg = '#2e7d32' -%}
+                  {%- elsif clr == 'geometric' -%}{%- assign bg = '#6d4c41' -%}
+                  {%- elsif clr == 'black crocodile' -%}{%- assign bg = '#111' -%}
+                  {%- elsif clr == 'crocodile' -%}{%- assign bg = '#3e2723' -%}
+                  {%- elsif clr == 'lazar' -%}{%- assign bg = '#1a1a1a' -%}
+                  {%- endif -%}
+
+                  <button
+                    type="button"
+                    class="card-img-swatch{% if forloop.first %} active{% endif %}"
+                    title="{{ val }}"
+                    data-card-opt-idx="{{ forloop.parentloop.index0 }}"
+                    data-value="{{ val }}"
+                    {% if swatch_main != '' %}data-main-img="{{ swatch_main }}"{% endif %}
+                    aria-label="{{ val }}"
+                  >
+                    {% if swatch_src != '' %}
+                      <img src="{{ swatch_src }}" alt="{{ val }}" loading="lazy">
+                    {% else %}
+                      <span style="display:block;width:100%;height:100%;background-color:{{ bg }};border-radius:4px;"></span>
+                    {% endif %}
+                  </button>
+                {% endfor %}
+              </div>
+              <div class="card-selected-color">{{ product_option.values | first }}</div>
+
+            {% else %}
+              <div class="card-pills">
+                {% for val in product_option.values %}
+                  <button
+                    type="button"
+                    class="card-pill{% if forloop.first %} active{% endif %}"
+                    data-card-opt-idx="{{ forloop.parentloop.index0 }}"
+                    data-value="{{ val }}"
+                  >{{ val }}</button>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+
+      <script type="application/json" class="card-variants-json">{{ product.variants | json }}</script>
+    {% endif %}
+
+    <div class="product-card-price" data-card-price>
+      {{ card_variant.price | money }}
+      {% if product.compare_at_price > product.price %}
+        <span style="text-decoration: line-through; color: #999; font-size: 0.78em; font-weight: 400; margin-left: 0.3rem;">{{ product.compare_at_price | money }}</span>
+        {% assign card_save_pct = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price %}
+        <span style="display: inline-block; background: #111; color: #fff; font-size: 0.68rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 999px; margin-left: 0.3rem; vertical-align: middle;">Save {{ card_save_pct }}%</span>
+      {% endif %}
+    </div>
+
+    {% if product.available %}
+      <div class="card-buttons">
+        <button type="button" class="card-atc-btn card-add-to-cart" data-variant-id="{{ card_variant.id }}" {% if atc_color != blank %}style="background: {{ atc_color }};"{% endif %}>
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          Add to Cart
+        </button>
+        <button type="button" class="card-buy-btn card-buy-now" data-variant-id="{{ card_variant.id }}" {% if buy_now_color != blank %}style="background: {{ buy_now_color }};"{% endif %}>
+          Buy Now
+        </button>
+      </div>
+    {% else %}
+      <button class="card-atc-btn sold-out" disabled style="width:100%">Sold Out</button>
+    {% endif %}
+  </div>
+</div>

@@ -1,0 +1,171 @@
+{%- liquid
+  assign rules = block.settings.rules | default: ''
+  assign matching_rule = ''
+  assign rule_lines = rules | newline_to_br | split: '<br />'
+
+  for rule_line in rule_lines
+    assign clean_rule = rule_line | strip
+    if clean_rule == blank
+      continue
+    endif
+
+    assign rule_parts = clean_rule | split: '|'
+    assign rule_handle = rule_parts.first | strip
+
+    if rule_handle == product.handle
+      assign matching_rule = clean_rule
+      break
+    endif
+  endfor
+-%}
+
+{%- if matching_rule != blank -%}
+  {%- assign matching_parts = matching_rule | split: '|' -%}
+  {%- assign has_text_fields = false -%}
+  {%- assign has_image_fields = false -%}
+  {%- assign product_photo_fee_amount = block.settings.photo_fee_amount | default: 30 -%}
+  {%- assign product_photo_fee_variant_id = block.settings.photo_fee_variant_id -%}
+  {%- assign product_image_limit = '' -%}
+  {%- assign product_photo_fee_note = block.settings.photo_fee_note | default: 'تكلفة طباعة الصورة الواحدة 30 ج' -%}
+
+  {%- for part in matching_parts -%}
+    {%- assign clean_part = part | strip -%}
+    {%- assign part_lower = clean_part | downcase -%}
+    {%- if part_lower contains 'text:' -%}{%- assign has_text_fields = true -%}{%- endif -%}
+    {%- if part_lower contains 'image:' or part_lower contains 'file:' -%}{%- assign has_image_fields = true -%}{%- endif -%}
+    {%- if part_lower contains 'image_fee:' or part_lower contains 'fee:' -%}
+      {%- assign product_photo_fee_amount = clean_part | split: ':' | last | strip -%}
+    {%- endif -%}
+    {%- if part_lower contains 'image_limit:' or part_lower contains 'limit:' -%}
+      {%- assign product_image_limit = clean_part | split: ':' | last | strip -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- if product_photo_fee_amount == '0' -%}
+    {%- assign product_photo_fee_variant_id = '' -%}
+    {%- if product_image_limit != blank -%}
+      {%- assign product_photo_fee_note = 'يمكنك رفع ' | append: product_image_limit | append: ' صور مجانا' -%}
+    {%- else -%}
+      {%- assign product_photo_fee_note = 'طباعة الصور مجانية لهذا المنتج' -%}
+    {%- endif -%}
+  {%- endif -%}
+
+  <div
+    class="product-customization-wrap"
+    data-customization-root
+    data-photo-fee-variant-id="{{ product_photo_fee_variant_id | escape }}"
+    data-photo-fee-amount="{{ product_photo_fee_amount }}"
+    data-image-limit="{{ product_image_limit | escape }}"
+    {{ block.shopify_attributes }}
+  >
+    {%- if has_text_fields -%}
+      <div class="product-customization product-customization--text">
+        <div class="product-customization__header">
+          <div>
+            <div class="product-customization__eyebrow">{{ block.settings.eyebrow | default: 'تخصيص المنتج' }}</div>
+            <h3 class="product-customization__title">{{ block.settings.heading | default: 'اكتب تفاصيل التخصيص' }}</h3>
+          </div>
+        </div>
+
+        {%- if block.settings.help_text != blank -%}
+          <p class="product-customization__help">{{ block.settings.help_text }}</p>
+        {%- endif -%}
+
+        <div class="product-customization__fields">
+          {%- for part in matching_parts -%}
+            {%- assign clean_part = part | strip -%}
+            {%- assign part_lower = clean_part | downcase -%}
+
+            {%- if part_lower contains 'text:' -%}
+              {%- assign labels_string = clean_part | split: ':' | last | strip -%}
+              {%- assign labels = labels_string | split: ',' -%}
+              {%- for label in labels -%}
+                {%- assign clean_label = label | strip -%}
+                {%- if clean_label != blank -%}
+                  {%- assign field_id = 'custom-text-' | append: product.id | append: '-' | append: forloop.index -%}
+                  <div class="custom-field custom-field--text" data-custom-field data-field-label="{{ clean_label | escape }}">
+                    <button type="button" class="custom-field__toggle" data-custom-field-toggle aria-expanded="false" aria-controls="{{ field_id }}">
+                      <span>{{ clean_label }}</span>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                    </button>
+                    <div class="custom-field__body" id="{{ field_id }}">
+                      <div class="custom-writing-mode" role="group" aria-label="اختار نوع التخصيص">
+                        <button type="button" class="custom-writing-mode__btn active" data-custom-writing-mode="text" aria-pressed="true">كتابة</button>
+                        <button type="button" class="custom-writing-mode__btn" data-custom-writing-mode="logo" aria-pressed="false">رفع لوجو</button>
+                      </div>
+
+                      <div class="custom-writing-panel active" data-custom-writing-panel="text">
+                        <label class="custom-field__label" for="{{ field_id }}-input">{{ clean_label }}</label>
+                        <input id="{{ field_id }}-input" class="custom-field__input" type="text" maxlength="{{ block.settings.max_text_length }}" placeholder="{{ block.settings.text_placeholder | default: 'اكتب النص هنا' }}" data-custom-text-input>
+                      </div>
+
+                      <div class="custom-writing-panel" data-custom-writing-panel="logo">
+                        <label class="custom-field__file">
+                          <input class="custom-field__file-input" type="file" accept="image/*" data-custom-logo-input>
+                          <span class="custom-field__file-title">ارفع اللوجو</span>
+                          <span class="custom-field__file-name" data-custom-logo-name>صورة واحدة فقط</span>
+                        </label>
+                      </div>
+                      <p class="custom-field__warning" data-custom-field-warning></p>
+                    </div>
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if has_image_fields -%}
+      <div class="product-customization product-customization--image">
+        <div class="product-customization__header">
+          <div>
+            <div class="product-customization__eyebrow">{{ block.settings.image_eyebrow | default: 'طباعة الصور' }}</div>
+            <h3 class="product-customization__title">{{ block.settings.image_heading | default: 'ارفع صور الطباعة' }}</h3>
+          </div>
+        </div>
+
+        {%- if block.settings.image_help_text != blank -%}
+          <p class="product-customization__help">{{ block.settings.image_help_text }}</p>
+        {%- endif -%}
+
+        <div class="product-customization__fee-note">
+          {{ product_photo_fee_note }}
+        </div>
+
+        <div class="product-customization__fields">
+          {%- for part in matching_parts -%}
+            {%- assign clean_part = part | strip -%}
+            {%- assign part_lower = clean_part | downcase -%}
+
+            {%- if part_lower contains 'image:' or part_lower contains 'file:' -%}
+              {%- assign labels_string = clean_part | split: ':' | last | strip -%}
+              {%- assign labels = labels_string | split: ',' -%}
+              {%- for label in labels -%}
+                {%- assign clean_label = label | strip -%}
+                {%- if clean_label != blank -%}
+                  {%- assign field_id = 'custom-image-' | append: product.id | append: '-' | append: forloop.index -%}
+                  <div class="custom-field custom-field--file" data-custom-field data-field-label="{{ clean_label | escape }}">
+                    <button type="button" class="custom-field__toggle" data-custom-field-toggle aria-expanded="false" aria-controls="{{ field_id }}">
+                      <span>{{ clean_label }}</span>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                    </button>
+                    <div class="custom-field__body" id="{{ field_id }}">
+                      <label class="custom-field__file">
+                        <input class="custom-field__file-input" type="file" accept="image/*" multiple data-custom-file-input data-custom-file-max="{{ product_image_limit | escape }}">
+                        <span class="custom-field__file-title">{{ block.settings.file_label | default: 'ارفع الصورة' }}</span>
+                        <span class="custom-field__file-name" data-custom-file-name>{{ block.settings.file_hint | default: 'PNG أو JPG' }}</span>
+                      </label>
+                      <p class="custom-field__warning" data-custom-field-warning></p>
+                    </div>
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+{%- endif -%}

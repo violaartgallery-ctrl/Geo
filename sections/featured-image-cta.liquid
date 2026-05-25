@@ -1,0 +1,567 @@
+<section class="featured-img-section" style="padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px; {% if section.settings.bg_color != blank %}background: {{ section.settings.bg_color }};{% endif %}">
+  <div class="container" style="max-width: {{ section.settings.max_width }}px; margin: 0 auto; text-align: center;">
+
+    {% if section.settings.heading != blank %}
+      <h2 style="font-family: var(--font-heading); font-size: clamp(1.5rem, 3vw, {{ section.settings.heading_size }}px); font-weight: 700; margin-bottom: 1rem; {% if section.settings.heading_color != blank %}color: {{ section.settings.heading_color }};{% endif %}">
+        {{ section.settings.heading }}
+      </h2>
+    {% endif %}
+
+    {%- comment -%} 1. Featured Image (Modified for Zoom) {%- endcomment -%}
+    {% if section.settings.image != blank %}
+      <div style="border-radius: {{ section.settings.image_radius }}px; overflow: hidden; margin: 0 auto 20px; max-width: {{ section.settings.image_max_width }}px; {% if section.settings.image_shadow %}box-shadow: 0 8px 30px rgba(0,0,0,0.1);{% endif %}">
+        <a href="{{ section.settings.image | image_url: width: 2000 }}" data-zoomable>
+          <img
+            src="{{ section.settings.image | image_url: width: 1200 }}"
+            alt="{{ section.settings.heading | escape | default: 'Featured' }}"
+            style="width: 100%; display: block; cursor: zoom-in;"
+            loading="lazy"
+          >
+        </a>
+      </div>
+    {% else %}
+      <div style="border-radius: {{ section.settings.image_radius }}px; overflow: hidden; margin: 0 auto 20px; max-width: {{ section.settings.image_max_width }}px; {% if section.settings.image_shadow %}box-shadow: 0 8px 30px rgba(0,0,0,0.1);{% endif %}">
+        <a href="{{ 'dream-wallet.jpg' | asset_url }}" data-zoomable>
+          <img
+            src="{{ 'dream-wallet.jpg' | asset_url }}"
+            alt="Your Dream Wallet"
+            style="width: 100%; display: block; cursor: zoom-in;"
+            loading="lazy"
+          >
+        </a>
+      </div>
+    {% endif %}
+
+    {%- comment -%} 2. First Button (Buy Now) {%- endcomment -%}
+    {% if section.settings.cta_text != blank %}
+      <a
+        href="{{ section.settings.cta_link | default: '/collections/all' }}"
+        class="hero-cta"
+        style="display: inline-flex; margin-bottom: 2rem; {% if section.settings.cta_bg != blank %}background: {{ section.settings.cta_bg }};{% endif %} {% if section.settings.cta_color != blank %}color: {{ section.settings.cta_color }};{% endif %} border-radius: {{ section.settings.cta_radius }}px; padding: {{ section.settings.cta_padding_y }}px {{ section.settings.cta_padding_x }}px; font-size: {{ section.settings.cta_font_size }}px;"
+      >
+        {{ section.settings.cta_text }}
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </a>
+    {% endif %}
+
+    {%- comment -%} 3. Video label {%- endcomment -%}
+    {% if section.settings.video_label != blank %}
+      <p style="font-size: 0.85rem; color: {{ section.settings.video_label_color | default: 'var(--color-text-light)' }}; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; margin-bottom: 0.5rem; font-family: var(--font-heading);">
+        {{ section.settings.video_label }}
+      </p>
+    {% endif %}
+
+    {% if section.settings.video_heading != blank %}
+      <h3 style="font-family: var(--font-heading); font-size: clamp(1.2rem, 2.5vw, 1.6rem); font-weight: 700; margin-bottom: 1.5rem; {% if section.settings.heading_color != blank %}color: {{ section.settings.heading_color }};{% endif %}">
+        {{ section.settings.video_heading }}
+      </h3>
+    {% endif %}
+
+    {%- comment -%} 4. iPhone Frame using SVG overlay {%- endcomment -%}
+    {%- assign frame_color = section.settings.phone_color | default: '#111111' -%}
+    <div class="ip-mockup" style="width: {{ section.settings.phone_width }}px; margin: 0 auto;">
+      <div class="ip-outer">
+        <!-- SVG Frame (drawn over the video) -->
+        <svg class="ip-svg" viewBox="0 0 430 932" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <mask id="screen-mask">
+              <rect width="430" height="932" fill="white"/>
+              <rect x="14" y="14" width="402" height="904" rx="56" ry="56" fill="black"/>
+            </mask>
+          </defs>
+          <!-- Outer body with screen cut out -->
+          <rect x="0" y="0" width="430" height="932" rx="68" ry="68" fill="{{ frame_color }}" mask="url(#screen-mask)"/>
+          <!-- Left buttons -->
+          <rect x="-4" y="170" width="6" height="38" rx="3" fill="{{ frame_color }}"/>
+          <rect x="-4" y="250" width="6" height="72" rx="3" fill="{{ frame_color }}"/>
+          <rect x="-4" y="340" width="6" height="72" rx="3" fill="{{ frame_color }}"/>
+          <!-- Right button -->
+          <rect x="428" y="280" width="6" height="96" rx="3" fill="{{ frame_color }}"/>
+          <!-- Top edge shine -->
+          <rect x="100" y="1" width="230" height="1.5" rx="1" fill="white" opacity="0.25"/>
+          <!-- Bottom edge shine -->
+          <rect x="120" y="930" width="190" height="1" rx="1" fill="white" opacity="0.12"/>
+          <!-- Left edge shine -->
+          <rect x="0.5" y="200" width="1.5" height="300" rx="1" fill="white" opacity="0.1"/>
+          <!-- Right edge shine -->
+          <rect x="428.5" y="200" width="1.5" height="300" rx="1" fill="white" opacity="0.08"/>
+          <!-- Dynamic Island -->
+          <rect x="140" y="26" width="150" height="40" rx="20" fill="#000"/>
+          <!-- Camera lens in DI -->
+          <circle cx="253" cy="46" r="8" fill="#0a0f1a" stroke="#1a1a2e" stroke-width="1.5"/>
+          <circle cx="253" cy="46" r="4" fill="#111" opacity="0.8"/>
+          <circle cx="251" cy="44" r="1.5" fill="#2a4a6a" opacity="0.4"/>
+          <!-- Screen inner highlight (subtle) -->
+          <rect x="14" y="14" width="402" height="904" rx="56" ry="56" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+          <!-- Home indicator -->
+          <rect x="160" y="900" width="110" height="5" rx="2.5" fill="white" opacity="0.2"/>
+        </svg>
+
+        <!-- Video content (behind SVG, clipped to screen area) -->
+        <div class="ip-screen">
+          {% if section.settings.video != blank %}
+            {{ section.settings.video | video_tag: playsinline: true, muted: true, loop: true, autoplay: true, controls: false, image_size: '480x', class: 'ip-vid ip-video-el' }}
+          {% elsif section.settings.video_url != blank %}
+            {% if section.settings.video_url.type == 'youtube' %}
+              <iframe
+                src="https://www.youtube.com/embed/{{ section.settings.video_url.id }}?autoplay=1&mute=1&loop=1&playlist={{ section.settings.video_url.id }}&controls=0&modestbranding=1&playsinline=1"
+                frameborder="0"
+                allow="autoplay; encrypted-media"
+                allowfullscreen
+                loading="lazy"
+                class="ip-vid"
+              ></iframe>
+            {% elsif section.settings.video_url.type == 'vimeo' %}
+              <iframe
+                src="https://player.vimeo.com/video/{{ section.settings.video_url.id }}?autoplay=1&muted=1&loop=1&background=1"
+                frameborder="0"
+                allow="autoplay"
+                allowfullscreen
+                loading="lazy"
+                class="ip-vid"
+              ></iframe>
+            {% endif %}
+          {% elsif section.settings.phone_fallback_image != blank %}
+            <img src="{{ section.settings.phone_fallback_image | image_url: width: 480 }}" alt="Video" class="ip-vid">
+          {% else %}
+            <div class="ip-vid" style="display:flex;align-items:center;justify-content:center;color:#555;font-size:0.8rem;background:#000;">Upload a video</div>
+          {% endif %}
+        </div>
+
+        <!-- Sound toggle button -->
+        <button type="button" class="ip-sound-btn" aria-label="Toggle sound">
+          <svg class="ip-icon-muted" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+          <svg class="ip-icon-sound" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <style>
+      .ip-mockup {
+        max-width: 100%;
+        filter: drop-shadow(0 25px 50px rgba(0,0,0,0.25)) drop-shadow(0 8px 16px rgba(0,0,0,0.15));
+      }
+      .ip-outer {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 430 / 932;
+      }
+      .ip-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 2;
+        pointer-events: none;
+      }
+      .ip-screen {
+        position: absolute;
+        top: 1.5%;
+        left: 3.25%;
+        width: 93.5%;
+        height: 97%;
+        border-radius: 13% / 6%;
+        overflow: hidden;
+        z-index: 1;
+        background: #000;
+      }
+      .ip-vid {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        border: 0;
+      }
+      /* Sound toggle */
+      .ip-sound-btn {
+        position: absolute;
+        bottom: 12%;
+        right: 8%;
+        z-index: 5;
+        background: rgba(0,0,0,0.55);
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(4px);
+      }
+      .ip-sound-btn:hover {
+        background: rgba(0,0,0,0.75);
+        transform: scale(1.1);
+      }
+      @media (max-width: 768px) {
+        .ip-mockup { width: 240px !important; }
+        .ip-sound-btn { width: 32px; height: 32px; }
+        .ip-sound-btn svg { width: 16px; height: 16px; }
+      }
+      @media (max-width: 380px) {
+        .ip-mockup { width: 200px !important; }
+      }
+    </style>
+
+    <script>
+      document.querySelectorAll('.ip-sound-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var wrapper = this.closest('.ip-outer');
+          var vid = wrapper.querySelector('video');
+          if (!vid) return;
+          if (vid.muted) {
+            vid.muted = false;
+            this.querySelector('.ip-icon-muted').style.display = 'none';
+            this.querySelector('.ip-icon-sound').style.display = 'block';
+          } else {
+            vid.muted = true;
+            this.querySelector('.ip-icon-muted').style.display = 'block';
+            this.querySelector('.ip-icon-sound').style.display = 'none';
+          }
+        });
+      });
+    </script>
+
+    {%- comment -%} 5. Second Button (Buy it Now) {%- endcomment -%}
+    {% if section.settings.cta2_text != blank %}
+      <a
+        href="{{ section.settings.cta2_link | default: '/collections/all' }}"
+        class="hero-cta"
+        style="display: inline-flex; margin-top: 2rem; {% if section.settings.cta2_bg != blank %}background: {{ section.settings.cta2_bg }};{% endif %} {% if section.settings.cta2_color != blank %}color: {{ section.settings.cta2_color }};{% endif %} border-radius: {{ section.settings.cta_radius }}px; padding: {{ section.settings.cta_padding_y }}px {{ section.settings.cta_padding_x }}px; font-size: {{ section.settings.cta_font_size }}px;"
+      >
+        {{ section.settings.cta2_text }}
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </a>
+    {% endif %}
+
+  </div>
+</section>
+
+<!-- Add this before </body> -->
+<script src="https://cdn.jsdelivr.net/npm/medium-zoom@1.0.8/dist/medium-zoom.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Initialize zoom for all images with data-zoomable
+    mediumZoom('[data-zoomable]', {
+      margin: 24,
+      background: 'rgba(0, 0, 0, 0.8)',
+      scrollOffset: 0,
+    });
+
+    // Responsive image sizing
+    function resizeImages() {
+      const isMobile = window.innerWidth < 768;
+      const images = document.querySelectorAll('.featured-img-section img');
+      images.forEach(img => {
+        if (isMobile) {
+          img.style.maxWidth = '100%';
+          img.style.height = 'auto';
+        } else {
+          img.style.maxWidth = '{{ section.settings.image_max_width }}px';
+        }
+      });
+    }
+    window.addEventListener('resize', resizeImages);
+    resizeImages();
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Featured Image + CTA",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Featured image",
+      "info": "Falls back to Dream Wallet image if empty"
+    },
+    {
+      "type": "range",
+      "id": "image_max_width",
+      "min": 400,
+      "max": 1200,
+      "step": 50,
+      "unit": "px",
+      "label": "Image max width",
+      "default": 800
+    },
+    {
+      "type": "range",
+      "id": "image_radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Image corner radius",
+      "default": 16
+    },
+    {
+      "type": "checkbox",
+      "id": "image_shadow",
+      "label": "Image shadow",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading above image"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 20,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading size",
+      "default": 32
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color"
+    },
+    {
+      "type": "header",
+      "content": "First Button (after image)"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Button text",
+      "default": "Buy Now"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button link"
+    },
+    {
+      "type": "color",
+      "id": "cta_bg",
+      "label": "Button background"
+    },
+    {
+      "type": "color",
+      "id": "cta_color",
+      "label": "Button text color"
+    },
+    {
+      "type": "range",
+      "id": "cta_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Button corner radius",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "cta_padding_y",
+      "min": 8,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Button vertical padding",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "cta_padding_x",
+      "min": 16,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "label": "Button horizontal padding",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "cta_font_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Button font size",
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "Video Phone Frame"
+    },
+    {
+      "type": "text",
+      "id": "video_label",
+      "label": "Small label above video",
+      "default": "Still undecided?"
+    },
+    {
+      "type": "color",
+      "id": "video_label_color",
+      "label": "Label color"
+    },
+    {
+      "type": "text",
+      "id": "video_heading",
+      "label": "Video heading",
+      "default": "Watch this quick video"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Upload video (mp4)"
+    },
+    {
+      "type": "video_url",
+      "id": "video_url",
+      "label": "OR YouTube/Vimeo URL",
+      "accept": ["youtube", "vimeo"]
+    },
+    {
+      "type": "image_picker",
+      "id": "phone_fallback_image",
+      "label": "Fallback image (if no video)"
+    },
+    {
+      "type": "color",
+      "id": "phone_color",
+      "label": "Phone frame color",
+      "default": "#111111"
+    },
+    {
+      "type": "range",
+      "id": "phone_width",
+      "min": 200,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "label": "Phone width",
+      "default": 280
+    },
+    {
+      "type": "range",
+      "id": "phone_radius",
+      "min": 20,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Phone corner radius",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "phone_bezel",
+      "min": 6,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Bezel thickness",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "screen_radius",
+      "min": 10,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Screen corner radius",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Second Button (after phone)"
+    },
+    {
+      "type": "text",
+      "id": "cta2_text",
+      "label": "Button text",
+      "default": "Buy it Now"
+    },
+    {
+      "type": "url",
+      "id": "cta2_link",
+      "label": "Button link"
+    },
+    {
+      "type": "color",
+      "id": "cta2_bg",
+      "label": "Button background"
+    },
+    {
+      "type": "color",
+      "id": "cta2_color",
+      "label": "Button text color"
+    },
+    {
+      "type": "header",
+      "content": "Section Style"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 600,
+      "max": 1400,
+      "step": 50,
+      "unit": "px",
+      "label": "Max width",
+      "default": 1000
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Image + CTA"
+    }
+  ]
+}
+{% endschema %}

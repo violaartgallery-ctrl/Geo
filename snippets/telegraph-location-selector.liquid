@@ -1,0 +1,289 @@
+<style>
+  .telegraph-location {
+    border: 1px solid var(--color-border, #e0e0e0);
+    border-radius: 10px;
+    margin: 0 0 0.85rem;
+    padding: 0.85rem;
+    background: #ffffff;
+    text-align: start;
+  }
+  .telegraph-location__title {
+    margin: 0 0 0.3rem;
+    color: var(--color-primary, #111111);
+    font-family: var(--font-heading, inherit);
+    font-size: 0.92rem;
+    font-weight: 800;
+  }
+  .telegraph-location__hint {
+    margin: 0 0 0.75rem;
+    color: var(--color-text-light, #777777);
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+  .telegraph-location__grid {
+    display: grid;
+    gap: 0.65rem;
+  }
+  .telegraph-location__field {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .telegraph-location__label {
+    color: var(--color-text, #111111);
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+  .telegraph-location__select {
+    width: 100%;
+    min-height: 42px;
+    border: 1px solid var(--color-border, #d0d0d0);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--color-text, #111111);
+    font: inherit;
+    font-size: 0.86rem;
+    padding: 0.6rem 0.7rem;
+  }
+  .telegraph-location__select:disabled {
+    background: #f5f5f5;
+    color: #888888;
+  }
+  .telegraph-location__status {
+    min-height: 18px;
+    color: #b42318;
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+  .telegraph-location__status.is-ok {
+    color: #166534;
+  }
+  .telegraph-checkout-disabled {
+    opacity: 0.55;
+  }
+</style>
+
+<script>
+(function() {
+  var locationsCache = null;
+  var locationsPromise = null;
+  var locationsUrl = 'https://viola-telegraph.netlify.app/api/accurate/locations';
+  var locationsStorageKey = 'viola.telegraph.locations.v1';
+  var locationsStorageTtl = 24 * 60 * 60 * 1000;
+  var attributeKeys = {
+    governorateId: 'Telegraph Governorate ID',
+    governorate: 'Telegraph Governorate',
+    areaId: 'Telegraph Area ID',
+    area: 'Telegraph Area'
+  };
+
+  function fetchLocations() {
+    if (locationsCache) return Promise.resolve(locationsCache);
+    if (locationsPromise) return locationsPromise;
+    try {
+      var cached = JSON.parse(window.localStorage.getItem(locationsStorageKey) || 'null');
+      if (cached && cached.expiresAt > Date.now() && Array.isArray(cached.locations)) {
+        locationsCache = cached.locations;
+        return Promise.resolve(locationsCache);
+      }
+    } catch (error) {
+      window.localStorage.removeItem(locationsStorageKey);
+    }
+    locationsPromise = fetch(locationsUrl)
+      .then(function(response) {
+        if (!response.ok) throw new Error('Could not load Telegraph locations');
+        return response.json();
+      })
+      .then(function(payload) {
+        locationsCache = payload.locations || [];
+        try {
+          window.localStorage.setItem(locationsStorageKey, JSON.stringify({
+            expiresAt: Date.now() + locationsStorageTtl,
+            locations: locationsCache
+          }));
+        } catch (error) {}
+        return locationsCache;
+      });
+    return locationsPromise;
+  }
+
+  function fetchCart() {
+    return fetch('/cart.js').then(function(response) { return response.json(); });
+  }
+
+  function updateCartAttributes(attributes) {
+    return fetch('/cart/update.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ attributes: attributes })
+    }).then(function(response) { return response.json(); });
+  }
+
+  function makeOption(value, label, selected) {
+    var option = document.createElement('option');
+    option.value = value;
+    option.textContent = label;
+    option.selected = selected;
+    return option;
+  }
+
+  function currentSelection(cart) {
+    var attrs = cart && cart.attributes ? cart.attributes : {};
+    return {
+      governorateId: attrs[attributeKeys.governorateId] || '',
+      governorate: attrs[attributeKeys.governorate] || '',
+      areaId: attrs[attributeKeys.areaId] || '',
+      area: attrs[attributeKeys.area] || ''
+    };
+  }
+
+  function hasSelection(selection) {
+    return Boolean(selection.governorateId && selection.areaId);
+  }
+
+  function setCheckoutState(root, selected) {
+    document.querySelectorAll('a[href="/checkout"], a[href^="/checkout?"]').forEach(function(link) {
+      link.classList.toggle('telegraph-checkout-disabled', !selected);
+      link.setAttribute('aria-disabled', selected ? 'false' : 'true');
+      if (!selected) link.setAttribute('data-telegraph-block-checkout', 'true');
+      else link.removeAttribute('data-telegraph-block-checkout');
+    });
+    if (root) {
+      var status = root.querySelector('[data-telegraph-status]');
+      if (status) {
+        status.textContent = selected ? 'تم حفظ بيانات الشحن' : 'اختار المحافظة والمنطقة قبل إتمام الطلب';
+        status.classList.toggle('is-ok', selected);
+      }
+    }
+  }
+
+  function buildSelector(target, cart, locations) {
+    if (target.querySelector('[data-telegraph-location]')) return;
+    var selection = currentSelection(cart);
+    var wrapper = document.createElement('div');
+    wrapper.className = 'telegraph-location';
+    wrapper.setAttribute('data-telegraph-location', 'true');
+    wrapper.innerHTML =
+      '<h3 class="telegraph-location__title">بيانات الشحن</h3>' +
+      '<p class="telegraph-location__hint">اختار المحافظة والمنطقة المطابقين لشركة الشحن قبل checkout.</p>' +
+      '<div class="telegraph-location__grid">' +
+        '<div class="telegraph-location__field">' +
+          '<label class="telegraph-location__label">المحافظة</label>' +
+          '<select class="telegraph-location__select" data-telegraph-governorate></select>' +
+        '</div>' +
+        '<div class="telegraph-location__field">' +
+          '<label class="telegraph-location__label">المنطقة</label>' +
+          '<select class="telegraph-location__select" data-telegraph-area disabled></select>' +
+        '</div>' +
+      '</div>' +
+      '<div class="telegraph-location__status" data-telegraph-status></div>';
+
+    target.insertBefore(wrapper, target.firstChild);
+
+    var governorateSelect = wrapper.querySelector('[data-telegraph-governorate]');
+    var areaSelect = wrapper.querySelector('[data-telegraph-area]');
+
+    function selectedZone() {
+      return locations.find(function(zone) {
+        return String(zone.id) === String(governorateSelect.value);
+      });
+    }
+
+    function renderGovernorates() {
+      governorateSelect.innerHTML = '';
+      governorateSelect.appendChild(makeOption('', 'اختار المحافظة', !selection.governorateId));
+      locations.forEach(function(zone) {
+        governorateSelect.appendChild(makeOption(String(zone.id), zone.name, String(zone.id) === String(selection.governorateId)));
+      });
+    }
+
+    function renderAreas() {
+      var zone = selectedZone();
+      areaSelect.innerHTML = '';
+      areaSelect.disabled = !zone;
+      areaSelect.appendChild(makeOption('', zone ? 'اختار المنطقة' : 'اختار المحافظة الأول', !selection.areaId));
+      if (!zone) return;
+      (zone.subzones || []).forEach(function(area) {
+        areaSelect.appendChild(makeOption(String(area.id), area.name, String(area.id) === String(selection.areaId)));
+      });
+    }
+
+    governorateSelect.addEventListener('change', function() {
+      var zone = selectedZone();
+      selection.governorateId = zone ? String(zone.id) : '';
+      selection.governorate = zone ? zone.name : '';
+      selection.areaId = '';
+      selection.area = '';
+      renderAreas();
+      setCheckoutState(wrapper, false);
+      updateCartAttributes({
+        'Telegraph Governorate ID': selection.governorateId,
+        'Telegraph Governorate': selection.governorate,
+        'Telegraph Area ID': '',
+        'Telegraph Area': ''
+      });
+    });
+
+    areaSelect.addEventListener('change', function() {
+      var zone = selectedZone();
+      var area = zone ? (zone.subzones || []).find(function(entry) {
+        return String(entry.id) === String(areaSelect.value);
+      }) : null;
+      selection.areaId = area ? String(area.id) : '';
+      selection.area = area ? area.name : '';
+      setCheckoutState(wrapper, hasSelection(selection));
+      updateCartAttributes({
+        'Telegraph Governorate ID': selection.governorateId,
+        'Telegraph Governorate': selection.governorate,
+        'Telegraph Area ID': selection.areaId,
+        'Telegraph Area': selection.area
+      });
+    });
+
+    renderGovernorates();
+    renderAreas();
+    setCheckoutState(wrapper, hasSelection(selection));
+  }
+
+  function mountSelectors() {
+    Promise.all([fetchCart(), fetchLocations()])
+      .then(function(results) {
+        var cart = results[0];
+        var locations = results[1];
+        if (!cart || !cart.item_count) {
+          setCheckoutState(null, true);
+          return;
+        }
+        document.querySelectorAll('.drawer-footer, .cart-page-actions').forEach(function(target) {
+          buildSelector(target, cart, locations);
+        });
+        setCheckoutState(null, hasSelection(currentSelection(cart)));
+      })
+      .catch(function() {
+        document.querySelectorAll('a[href="/checkout"], a[href^="/checkout?"]').forEach(function(link) {
+          link.classList.add('telegraph-checkout-disabled');
+          link.setAttribute('data-telegraph-block-checkout', 'true');
+        });
+      });
+  }
+
+  document.addEventListener('click', function(event) {
+    var checkout = event.target.closest('a[href="/checkout"], a[href^="/checkout?"]');
+    if (!checkout || !checkout.hasAttribute('data-telegraph-block-checkout')) return;
+    event.preventDefault();
+    mountSelectors();
+    var selector = document.querySelector('[data-telegraph-location]');
+    if (selector) selector.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  document.addEventListener('DOMContentLoaded', mountSelectors);
+  document.addEventListener('cart:updated', mountSelectors);
+  setTimeout(mountSelectors, 800);
+  if ('MutationObserver' in window) {
+    var observer = new MutationObserver(function() {
+      window.clearTimeout(window.__telegraphLocationMountTimer);
+      window.__telegraphLocationMountTimer = window.setTimeout(mountSelectors, 120);
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
+})();
+</script>

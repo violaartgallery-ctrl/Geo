@@ -1,0 +1,344 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "heading": "VIOLA",
+        "heading_size": 48,
+        "subtitle": "Don't Forget To Get Her/Him A Small Gift",
+        "text_alignment": "center",
+        "cta_text": "Shop the Collection",
+        "cta_link": "/collections",
+        "cta_bg": "",
+        "cta_color": "",
+        "secondary_cta_text": "",
+        "secondary_cta_link": "",
+        "bg_image": "shopify://shop_images/UntitledCapture9990.jpg",
+        "bg_image_opacity": 100,
+        "show_overlay": true,
+        "overlay_opacity": 40,
+        "bg_color": "",
+        "min_height": 85,
+        "heading_color": "",
+        "subtitle_color": ""
+      }
+    },
+    "featured_image_cta_bcfTfF": {
+      "type": "featured-image-cta",
+      "disabled": true,
+      "name": "Featured Image + CTA",
+      "settings": {
+        "image_max_width": 800,
+        "image_radius": 16,
+        "image_shadow": true,
+        "heading": "Best Seller",
+        "heading_size": 32,
+        "heading_color": "",
+        "cta_text": "Buy Now",
+        "cta_link": "",
+        "cta_bg": "",
+        "cta_color": "",
+        "cta_radius": 24,
+        "cta_padding_y": 14,
+        "cta_padding_x": 32,
+        "cta_font_size": 15,
+        "video_label": "Still undecided?",
+        "video_label_color": "",
+        "video_heading": "Watch this quick video",
+        "video_url": "",
+        "phone_color": "#111111",
+        "phone_width": 280,
+        "phone_radius": 40,
+        "phone_bezel": 10,
+        "screen_radius": 30,
+        "cta2_text": "Buy it Now",
+        "cta2_link": "",
+        "cta2_bg": "",
+        "cta2_color": "",
+        "bg_color": "",
+        "max_width": 1000,
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "ballbaba_8nyYjK": {
+      "type": "ballbaba",
+      "name": "🔥 Animated Text Slider",
+      "settings": {
+        "text_part1": "Top Quality",
+        "text_part2": "Crazy Offers",
+        "main_color": "#0c0101",
+        "text_part1_color": "#ffffff",
+        "text_part2_color": "#ffffff",
+        "separator_color": "#ffffff",
+        "speed": 12,
+        "direction": "left",
+        "padding_top": 5,
+        "padding_bottom": 5
+      }
+    },
+    "featured-image": {
+      "type": "featured-image-cta",
+      "disabled": true,
+      "settings": {
+        "image": "shopify://shop_images/ChatGPT_Image_Apr_29_2026_08_48_26_AM.png",
+        "image_max_width": 800,
+        "image_radius": 16,
+        "image_shadow": true,
+        "heading": "Best Seller",
+        "heading_size": 32,
+        "heading_color": "",
+        "cta_text": "",
+        "cta_link": "shopify://products/magic-wallet",
+        "cta_bg": "",
+        "cta_color": "",
+        "cta_radius": 24,
+        "cta_padding_y": 14,
+        "cta_padding_x": 32,
+        "cta_font_size": 15,
+        "video_label": "",
+        "video_label_color": "",
+        "video_heading": "Watch this quick video",
+        "video": "shopify://files/videos/Creator 67.mp4",
+        "video_url": "",
+        "phone_color": "#111111",
+        "phone_width": 280,
+        "phone_radius": 40,
+        "phone_bezel": 10,
+        "screen_radius": 30,
+        "cta2_text": "Buy it Now",
+        "cta2_link": "shopify://products/magic-wallet",
+        "cta2_bg": "",
+        "cta2_color": "",
+        "bg_color": "",
+        "max_width": 1000,
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "products-showcase": {
+      "type": "products-showcase",
+      "blocks": {
+        "tab_6": {
+          "type": "collection_tab",
+          "settings": {
+            "collection": "best-sellers",
+            "tab_label": "Best Sellers"
+          }
+        }
+      },
+      "block_order": [
+        "tab_6"
+      ],
+      "settings": {
+        "title": "Our Best Sellers",
+        "title_color": "#560606",
+        "show_all_tab": false,
+        "all_tab_label": "",
+        "columns_desktop": 4,
+        "products_per_page": 4,
+        "show_view_all": false,
+        "view_all_text": "View All Products",
+        "view_all_link": "shopify://collections/best-sellers",
+        "atc_color": "#646464",
+        "buy_now_color": "#111111",
+        "bg_color": "",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "products_showcase_KJJjrn": {
+      "type": "products-showcase",
+      "blocks": {
+        "collection_tab_mm3Dpt": {
+          "type": "collection_tab",
+          "settings": {
+            "collection": "personalization-products",
+            "tab_label": "Bundle offers"
+          }
+        },
+        "collection_tab_HwJ4L8": {
+          "type": "collection_tab",
+          "settings": {
+            "collection": "bundles",
+            "tab_label": "Wallets"
+          }
+        },
+        "collection_tab_ddbALM": {
+          "type": "collection_tab",
+          "settings": {
+            "collection": "women-bags",
+            "tab_label": "Women"
+          }
+        },
+        "collection_tab_8fQLHX": {
+          "type": "collection_tab",
+          "settings": {
+            "collection": "women-purses",
+            "tab_label": "Women Purses"
+          }
+        },
+        "collection_tab_Ec6Vf8": {
+          "type": "collection_tab",
+          "settings": {
+            "collection": "cover-passport",
+            "tab_label": "Cover Passport"
+          }
+        },
+        "collection_tab_ycAwWA": {
+          "type": "collection_tab",
+          "settings": {
+            "collection": "laptop-sleeve",
+            "tab_label": "Laptop Sleeve"
+          }
+        }
+      },
+      "block_order": [
+        "collection_tab_mm3Dpt",
+        "collection_tab_HwJ4L8",
+        "collection_tab_ddbALM",
+        "collection_tab_8fQLHX",
+        "collection_tab_Ec6Vf8",
+        "collection_tab_ycAwWA"
+      ],
+      "settings": {
+        "title": "Our Products",
+        "title_color": "",
+        "show_all_tab": false,
+        "all_tab_label": "الكل",
+        "columns_desktop": 4,
+        "products_per_page": 4,
+        "show_view_all": true,
+        "view_all_text": "View All Products",
+        "view_all_link": "",
+        "atc_color": "#646464",
+        "buy_now_color": "#111111",
+        "bg_color": "",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "17762187118ed26719": {
+      "type": "apps",
+      "blocks": {
+        "gsc_instagram_feed_instafeed_EMrwMm": {
+          "type": "shopify://apps/gsc-instagram-feed/blocks/instafeed/96970b1b-b770-454f-b16b-51f47e1aa4ed",
+          "settings": {
+            "widget_id": "GSC-qdvCXUhUNWPmiMJ"
+          }
+        }
+      },
+      "block_order": [
+        "gsc_instagram_feed_instafeed_EMrwMm"
+      ],
+      "settings": {}
+    },
+    "instagram-feed": {
+      "type": "instagram-feed",
+      "blocks": {
+        "post_1": {
+          "type": "post",
+          "settings": {
+            "video_url": "",
+            "autoplay": true,
+            "caption": "VIOLA Leather",
+            "link": ""
+          }
+        },
+        "post_2": {
+          "type": "post",
+          "settings": {
+            "video_url": "",
+            "autoplay": true,
+            "caption": "VIOLA Leather",
+            "link": ""
+          }
+        },
+        "post_3": {
+          "type": "post",
+          "settings": {
+            "video_url": "",
+            "autoplay": true,
+            "caption": "VIOLA Leather",
+            "link": ""
+          }
+        },
+        "post_4": {
+          "type": "post",
+          "settings": {
+            "video_url": "",
+            "autoplay": true,
+            "caption": "VIOLA Leather",
+            "link": ""
+          }
+        },
+        "post_5": {
+          "type": "post",
+          "settings": {
+            "video_url": "",
+            "autoplay": true,
+            "caption": "VIOLA Leather",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "post_1",
+        "post_2",
+        "post_3",
+        "post_4",
+        "post_5"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "Follow us on Instagram",
+        "title_size": 28,
+        "title_color": "",
+        "subtitle": "Join our community for daily inspiration and a closer look at our creations",
+        "subtitle_color": "",
+        "columns_desktop": 5,
+        "columns_mobile": 2,
+        "aspect_ratio": "9/16",
+        "card_gap": 12,
+        "card_radius": 12,
+        "max_width": 1050,
+        "enable_hover": true,
+        "hover_lift": 3,
+        "shadow_y": 2,
+        "shadow_blur": 8,
+        "shadow_opacity": 8,
+        "show_arrows": true,
+        "show_button": true,
+        "button_text": "Visit Instagram",
+        "button_link": "https://instagram.com/getviola",
+        "button_bg": "#000000",
+        "button_color": "#ffffff",
+        "button_radius": 12,
+        "button_margin_top": 12,
+        "bg_color": "#ffffff",
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "side_padding": 20
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "featured_image_cta_bcfTfF",
+    "ballbaba_8nyYjK",
+    "featured-image",
+    "products-showcase",
+    "products_showcase_KJJjrn",
+    "17762187118ed26719",
+    "instagram-feed"
+  ]
+}

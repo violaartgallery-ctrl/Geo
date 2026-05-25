@@ -1,0 +1,54 @@
+<section class="section" style="min-height: 60vh; display: flex; align-items: center;">
+  <div class="container" style="text-align: center;">
+    <h1 style="font-size: {{ section.settings.error_size }}rem; color: {{ section.settings.error_color | default: 'var(--color-accent)' }}; margin-bottom: 1rem;">{{ section.settings.error_code | default: '404' }}</h1>
+    <p style="font-size: 1.1rem; color: var(--color-text-light); margin-bottom: 2rem;">{{ section.settings.message | default: 'Page not found' }}</p>
+    <a href="{{ section.settings.button_link | default: '/' }}" class="hero-cta" style="display: inline-flex;">{{ section.settings.button_text | default: 'Go Home' }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "404 Page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "error_code",
+      "label": "Error code",
+      "default": "404"
+    },
+    {
+      "type": "range",
+      "id": "error_size",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "unit": "rem",
+      "label": "Error code size",
+      "default": 4
+    },
+    {
+      "type": "color",
+      "id": "error_color",
+      "label": "Error code color"
+    },
+    {
+      "type": "text",
+      "id": "message",
+      "label": "Message",
+      "default": "Page not found"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Go Home"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [{ "name": "404 Page" }]
+}
+{% endschema %}

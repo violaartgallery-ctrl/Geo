@@ -1,0 +1,157 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "current": {
+    "color_primary": "#111111",
+    "color_accent": "#111111",
+    "color_bg": "#ffffff",
+    "color_text": "#111111",
+    "font_heading": "Cairo",
+    "font_body": "Inter",
+    "social_instagram": "https://www.instagram.com/violaleather",
+    "social_whatsapp": "+201111761110",
+    "sections": {
+      "header": {
+        "type": "header",
+        "blocks": {
+          "announce_2": {
+            "type": "announcement",
+            "settings": {
+              "text": "Buy any 3 items Get Free Shipping",
+              "link": ""
+            }
+          },
+          "announcement_Pi8tpQ": {
+            "type": "announcement",
+            "settings": {
+              "text": "Eid Offers  🔥",
+              "link": ""
+            }
+          },
+          "announcement_KRH3d4": {
+            "type": "announcement",
+            "settings": {
+              "text": "Buy any 3 items Get Free Shipping",
+              "link": ""
+            }
+          },
+          "announcement_HbtinU": {
+            "type": "announcement",
+            "settings": {
+              "text": "Eid Offers  🔥",
+              "link": ""
+            }
+          },
+          "announcement_xQ7Tai": {
+            "type": "announcement",
+            "settings": {
+              "text": "Buy any 3 items Get Free Shipping",
+              "link": ""
+            }
+          },
+          "announcement_jJ9W8L": {
+            "type": "announcement",
+            "settings": {
+              "text": "Eid Offers  🔥",
+              "link": ""
+            }
+          },
+          "announcement_9HUpBy": {
+            "type": "announcement",
+            "disabled": true,
+            "settings": {
+              "text": "Buy 2 Get Free Shipping",
+              "link": ""
+            }
+          },
+          "announcement_YYNNC4": {
+            "type": "announcement",
+            "disabled": true,
+            "settings": {
+              "text": "Buy 3 Get 10% Off",
+              "link": ""
+            }
+          }
+        },
+        "block_order": [
+          "announce_2",
+          "announcement_Pi8tpQ",
+          "announcement_KRH3d4",
+          "announcement_HbtinU",
+          "announcement_xQ7Tai",
+          "announcement_jJ9W8L",
+          "announcement_9HUpBy",
+          "announcement_YYNNC4"
+        ],
+        "settings": {
+          "logo": "shopify://shop_images/Untitled_design-7.png",
+          "logo_height": 44,
+          "logo_text": "VIOLA",
+          "logo_text_color": "",
+          "menu": "main-menu",
+          "show_home_link": false,
+          "home_label": "Home",
+          "show_all_products_link": false,
+          "all_products_label": "All Products",
+          "show_cart": true,
+          "show_search": false,
+          "show_announcement": true,
+          "announcement_bg": "#111111",
+          "announcement_color": "#ffffff",
+          "marquee_speed": 30,
+          "free_shipping_threshold": 1050,
+          "bg_color": "#ffffff"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {
+          "col1_title": "VIOLA",
+          "col1_text": "Premium handcrafted leather Products, made with passion and precision.",
+          "col2_title": "Quick Links",
+          "footer_menu": "main-menu",
+          "col3_title": "Contact",
+          "contact_email": "",
+          "contact_phone": "",
+          "contact_address": "",
+          "social_instagram": "",
+          "social_facebook": "",
+          "social_tiktok": "",
+          "social_whatsapp": "",
+          "show_newsletter": true,
+          "newsletter_heading": "Stay in the Loop",
+          "newsletter_text": "Subscribe for exclusive offers and new arrivals.",
+          "copyright_suffix": "All rights reserved.",
+          "footer_style": "white",
+          "bg_color": "",
+          "padding_top": 40
+        }
+      }
+    },
+    "content_for_index": [],
+    "blocks": {
+      "13305437469741356523": {
+        "type": "shopify://apps/gsc-instagram-feed/blocks/embed/96970b1b-b770-454f-b16b-51f47e1aa4ed",
+        "disabled": false,
+        "settings": {}
+      },
+      "14060646107696862457": {
+        "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+        "disabled": false,
+        "settings": {}
+      },
+      "7147999719060634790": {
+        "type": "shopify://apps/gsc-countdown-timer/blocks/countdown-bar/58dc5b1b-43d2-4209-b1f3-52aff31643ed",
+        "disabled": false,
+        "settings": {}
+      }
+    }
+  }
+}

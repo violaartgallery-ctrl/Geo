@@ -1,0 +1,225 @@
+<section class="showcase-section section" id="products-showcase" style="{% if section.settings.bg_color != blank %}background-color: {{ section.settings.bg_color }};{% endif %}padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="container">
+    {% if section.settings.title != blank %}
+      <h2 class="section-title animate-on-scroll" style="{% if section.settings.title_color != blank %}color: {{ section.settings.title_color }};{% endif %}">{{ section.settings.title }}</h2>
+    {% endif %}
+
+    {% if section.blocks.size > 0 %}
+      <div class="tabs-outer">
+        <button type="button" class="tabs-arrow tabs-arrow-left" aria-label="Scroll left">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="tabs-wrapper">
+          {% if section.settings.show_all_tab %}
+            <button class="tab-btn active" data-tab="all">{{ section.settings.all_tab_label | default: 'الكل' }}</button>
+          {% endif %}
+          {% for block in section.blocks %}
+            {% if block.settings.collection != blank %}
+              <button class="tab-btn{% if section.settings.show_all_tab == false and forloop.first %} active{% endif %}" data-tab="{{ block.settings.collection.handle }}" {{ block.shopify_attributes }}>
+                {{ block.settings.tab_label | default: block.settings.collection.title }}
+              </button>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <button type="button" class="tabs-arrow tabs-arrow-right" aria-label="Scroll right">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+
+      {% if section.settings.show_all_tab %}
+        <div class="tab-content active" id="tab-all">
+          <div class="products-grid" style="grid-template-columns: repeat({{ section.settings.columns_desktop }}, 1fr);">
+            {% paginate collections.all.products by section.settings.products_per_page %}
+              {% for product in collections.all.products %}
+                {% render 'product-card', product: product, atc_color: section.settings.atc_color, buy_now_color: section.settings.buy_now_color %}
+              {% endfor %}
+            {% endpaginate %}
+          </div>
+        </div>
+      {% endif %}
+
+      {% for block in section.blocks %}
+        {% if block.settings.collection != blank %}
+          {%- assign col = block.settings.collection -%}
+          <div class="tab-content{% if section.settings.show_all_tab == false and forloop.first %} active{% endif %}" id="tab-{{ col.handle }}">
+            <div class="products-grid" style="grid-template-columns: repeat({{ section.settings.columns_desktop }}, 1fr);">
+              {% for product in col.products limit: section.settings.products_per_page %}
+                {% render 'product-card', product: product, atc_color: section.settings.atc_color, buy_now_color: section.settings.buy_now_color %}
+              {% endfor %}
+            </div>
+            {% if col.all_products_count == 0 %}
+              <p style="text-align:center; color: var(--color-text-light); padding: 2rem 0;">No products in this collection yet.</p>
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
+
+    {% else %}
+      <p style="text-align:center; color: var(--color-text-light); padding: 2rem 0;">Add collection tabs using the theme editor.</p>
+    {% endif %}
+
+    {% if section.settings.show_view_all %}
+      <div style="text-align: center; margin-top: 2rem;">
+        <a href="{{ section.settings.view_all_link | default: '/collections' }}" class="hero-cta" style="display: inline-flex;">
+          {{ section.settings.view_all_text | default: 'View All Products' }}
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Products Showcase",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section title",
+      "default": "Our Products"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color"
+    },
+    {
+      "type": "header",
+      "content": "All Tab"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_all_tab",
+      "label": "Show \"All\" tab",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "all_tab_label",
+      "label": "\"All\" tab label",
+      "default": "الكل"
+    },
+    {
+      "type": "header",
+      "content": "Grid"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "label": "Columns (desktop)",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 4,
+      "max": 50,
+      "step": 2,
+      "label": "Products per tab",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "View All Button"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show View All button",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "view_all_text",
+      "label": "View All text",
+      "default": "View All Products"
+    },
+    {
+      "type": "url",
+      "id": "view_all_link",
+      "label": "View All link"
+    },
+    {
+      "type": "header",
+      "content": "Button Colors"
+    },
+    {
+      "type": "color",
+      "id": "atc_color",
+      "label": "Add to Cart button color",
+      "default": "#646464"
+    },
+    {
+      "type": "color",
+      "id": "buy_now_color",
+      "label": "Buy Now button color",
+      "default": "#111111"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_tab",
+      "name": "Collection Tab",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "tab_label",
+          "label": "Custom tab label (optional)",
+          "info": "Leave empty to use collection title"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Products Showcase",
+      "blocks": [
+        { "type": "collection_tab" },
+        { "type": "collection_tab" },
+        { "type": "collection_tab" }
+      ]
+    }
+  ]
+}
+{% endschema %}
