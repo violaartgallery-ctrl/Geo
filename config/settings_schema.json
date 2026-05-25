@@ -69,5 +69,17 @@
         "default": "+201111761110"
       }
     ]
+  },
+  {
+    "name": "Structured data",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "viola_enable_product_schema",
+        "label": "Output VIOLA Product schema",
+        "default": false,
+        "info": "Keep disabled when a reviews app outputs Product schema to avoid duplicate Product JSON-LD."
+      }
+    ]
   }
 ]

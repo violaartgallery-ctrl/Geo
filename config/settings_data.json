@@ -17,6 +17,7 @@
     "font_body": "Inter",
     "social_instagram": "https://www.instagram.com/violaleather",
     "social_whatsapp": "+201111761110",
+    "viola_enable_product_schema": false,
     "sections": {
       "header": {
         "type": "header",

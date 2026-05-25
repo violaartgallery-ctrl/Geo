@@ -135,7 +135,7 @@
 }
 </script>
 
-{%- if current_template == 'product' and product != blank -%}
+{%- if current_template == 'product' and product != blank and settings.viola_enable_product_schema -%}
   {%- liquid
     assign selected_variant = product.selected_or_first_available_variant
     assign product_brand = product.vendor | default: viola_brand_name
