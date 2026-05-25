@@ -14,7 +14,7 @@
       "settings": {
         "heading": "VIOLA",
         "heading_size": 48,
-        "subtitle": "Don't Forget To Get Her/Him A Small Gift",
+        "subtitle": "Personalized handmade leather gifts for men in Egypt.",
         "text_alignment": "center",
         "cta_text": "Shop the Collection",
         "cta_link": "/collections",
@@ -74,8 +74,8 @@
       "type": "ballbaba",
       "name": "🔥 Animated Text Slider",
       "settings": {
-        "text_part1": "Top Quality",
-        "text_part2": "Crazy Offers",
+        "text_part1": "Handmade Genuine Leather",
+        "text_part2": "Personalized Gifts",
         "main_color": "#0c0101",
         "text_part1_color": "#ffffff",
         "text_part2_color": "#ffffff",
@@ -140,7 +140,7 @@
         "tab_6"
       ],
       "settings": {
-        "title": "Our Best Sellers",
+        "title": "Best-Selling Leather Gifts",
         "title_color": "#560606",
         "show_all_tab": false,
         "all_tab_label": "",
@@ -163,14 +163,14 @@
           "type": "collection_tab",
           "settings": {
             "collection": "personalization-products",
-            "tab_label": "Bundle offers"
+            "tab_label": "Gift Boxes"
           }
         },
         "collection_tab_HwJ4L8": {
           "type": "collection_tab",
           "settings": {
             "collection": "bundles",
-            "tab_label": "Wallets"
+            "tab_label": "Men's Wallets"
           }
         },
         "collection_tab_ddbALM": {
@@ -191,14 +191,14 @@
           "type": "collection_tab",
           "settings": {
             "collection": "cover-passport",
-            "tab_label": "Cover Passport"
+            "tab_label": "Passport Covers"
           }
         },
         "collection_tab_ycAwWA": {
           "type": "collection_tab",
           "settings": {
             "collection": "laptop-sleeve",
-            "tab_label": "Laptop Sleeve"
+            "tab_label": "Laptop Sleeves"
           }
         }
       },
@@ -211,7 +211,7 @@
         "collection_tab_ycAwWA"
       ],
       "settings": {
-        "title": "Our Products",
+        "title": "Personalized Leather Gifts & Accessories",
         "title_color": "",
         "show_all_tab": false,
         "all_tab_label": "الكل",
