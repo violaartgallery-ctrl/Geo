@@ -3,6 +3,8 @@
   assign viola_site_url = 'https://violaleather.com'
   assign schema_currency = cart.currency.iso_code | default: shop.currency
   assign current_template = template.name
+  assign search_placeholder = '{' | append: 'search_term_string' | append: '}'
+  assign search_target_url = viola_site_url | append: routes.search_url | append: '?q=' | append: search_placeholder
 -%}
 
 <script type="application/ld+json">
@@ -47,7 +49,7 @@
   },
   "potentialAction": {
     "@type": "SearchAction",
-    "target": {{ viola_site_url | append: '/search?q={search_term_string}' | json }},
+    "target": {{ search_target_url | json }},
     "query-input": "required name=search_term_string"
   }
 }
