@@ -1,0 +1,132 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main-gift-landing": {
+      "type": "gift-landing-page",
+      "blocks": {
+        "featured_wallets": {
+          "type": "featured_link",
+          "settings": {
+            "eyebrow": "Wallets",
+            "title": "Men's leather wallets",
+            "text": "Premium everyday wallets that can be paired with engraving or gift packaging.",
+            "link_label": "Shop wallets",
+            "link_url": "/collections/bundles"
+          }
+        },
+        "featured_gift_boxes": {
+          "type": "featured_link",
+          "settings": {
+            "eyebrow": "Gift boxes",
+            "title": "Personalized gift boxes",
+            "text": "A complete gifting option with thoughtful packaging and personal details.",
+            "link_label": "Shop gift boxes",
+            "link_url": "/collections/personalization-products"
+          }
+        },
+        "featured_passport": {
+          "type": "featured_link",
+          "settings": {
+            "eyebrow": "Travel",
+            "title": "Passport covers",
+            "text": "A practical leather gift for travel, work abroad, and personal milestones.",
+            "link_label": "Shop passport covers",
+            "link_url": "/collections/cover-passport"
+          }
+        },
+        "link_wallets": {
+          "type": "internal_link",
+          "settings": {
+            "label": "Wallets",
+            "url": "/collections/bundles"
+          }
+        },
+        "link_gift_boxes": {
+          "type": "internal_link",
+          "settings": {
+            "label": "Gift boxes",
+            "url": "/collections/personalization-products"
+          }
+        },
+        "link_passport": {
+          "type": "internal_link",
+          "settings": {
+            "label": "Passport covers",
+            "url": "/collections/cover-passport"
+          }
+        },
+        "link_laptop": {
+          "type": "internal_link",
+          "settings": {
+            "label": "Laptop sleeves",
+            "url": "/collections/laptop-sleeve"
+          }
+        },
+        "link_best_sellers": {
+          "type": "internal_link",
+          "settings": {
+            "label": "Best sellers",
+            "url": "/collections/best-sellers"
+          }
+        },
+        "question_personalize": {
+          "type": "question",
+          "settings": {
+            "question": "Can I personalize the gift?",
+            "answer": "Selected VIOLA products can include engraving, names, initials, messages, photo cards, or gift-box details depending on the product."
+          }
+        },
+        "question_choose": {
+          "type": "question",
+          "settings": {
+            "question": "How do I choose the right gift?",
+            "answer": "Start with how he will use it every day: a wallet or card holder for daily carry, a passport cover for travel, or a gift box when you want a complete presentation."
+          }
+        }
+      },
+      "block_order": [
+        "featured_wallets",
+        "featured_gift_boxes",
+        "featured_passport",
+        "link_wallets",
+        "link_gift_boxes",
+        "link_passport",
+        "link_laptop",
+        "link_best_sellers",
+        "question_personalize",
+        "question_choose"
+      ],
+      "settings": {
+        "heading": "Personalized Handmade Leather Gifts in Egypt",
+        "subheading": "Discover VIOLA leather wallets, card holders, passport covers, laptop sleeves, and gift boxes crafted for men and personalized with engraving, photo cards, and thoughtful packaging.",
+        "intro": "Use this page template for a specific gift audience or occasion. Keep the copy specific, helpful, and different from other gift pages.",
+        "primary_cta_text": "Shop best sellers",
+        "primary_cta_link": "/collections/best-sellers",
+        "secondary_cta_text": "View gift boxes",
+        "secondary_cta_link": "/collections/personalization-products",
+        "featured_heading": "Best products for this gift",
+        "why_heading": "Why VIOLA",
+        "why_text": "VIOLA creates premium handmade leather gifts in Egypt for men who use them every day. Each page can be tailored for the recipient, occasion, and product mix.",
+        "personalization_heading": "Personalization options",
+        "personalization_text": "Add names, initials, short messages, engraving, photo cards, or gift-box details where available on selected products.",
+        "gift_details_heading": "Gift box, engraving, and photo cards",
+        "gift_details_text": "Use this section to explain what can be included for the selected audience or occasion without repeating the same generic paragraph across every page.",
+        "buying_guide_heading": "Buying guide",
+        "buying_guide_text": "Choose the gift based on daily use, style, personalization, and whether you want a ready-to-gift presentation.",
+        "questions_heading": "Helpful questions",
+        "links_heading": "Explore related gifts"
+      }
+    }
+  },
+  "order": [
+    "main-gift-landing"
+  ]
+}

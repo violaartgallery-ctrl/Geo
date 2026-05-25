@@ -1,0 +1,586 @@
+<section class="gift-landing" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="container">
+    <div class="gift-landing__hero">
+      {% if section.settings.eyebrow != blank %}
+        <div class="gift-landing__eyebrow">{{ section.settings.eyebrow }}</div>
+      {% endif %}
+
+      {% if section.settings.heading != blank %}
+        <h1>{{ section.settings.heading }}</h1>
+      {% else %}
+        <h1>{{ page.title }}</h1>
+      {% endif %}
+
+      {% if section.settings.subheading != blank %}
+        <p class="gift-landing__subheading">{{ section.settings.subheading }}</p>
+      {% endif %}
+
+      {% if section.settings.primary_cta_text != blank or section.settings.secondary_cta_text != blank %}
+        <div class="gift-landing__actions">
+          {% if section.settings.primary_cta_text != blank and section.settings.primary_cta_link != blank %}
+            <a class="gift-landing__button gift-landing__button--primary" href="{{ section.settings.primary_cta_link }}">{{ section.settings.primary_cta_text }}</a>
+          {% endif %}
+          {% if section.settings.secondary_cta_text != blank and section.settings.secondary_cta_link != blank %}
+            <a class="gift-landing__button gift-landing__button--secondary" href="{{ section.settings.secondary_cta_link }}">{{ section.settings.secondary_cta_text }}</a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+
+    {% if section.settings.intro != blank or page.content != blank %}
+      <div class="gift-landing__intro">
+        {% if section.settings.intro != blank %}
+          <p>{{ section.settings.intro }}</p>
+        {% endif %}
+        {% if page.content != blank and section.settings.show_page_content %}
+          <div class="gift-landing__page-content">{{ page.content }}</div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% assign featured_count = 0 %}
+    {% for block in section.blocks %}
+      {% if block.type == 'featured_link' and block.settings.title != blank %}
+        {% assign featured_count = featured_count | plus: 1 %}
+      {% endif %}
+    {% endfor %}
+
+    {% if featured_count > 0 %}
+      <div class="gift-landing__band">
+        {% if section.settings.featured_heading != blank %}
+          <h2>{{ section.settings.featured_heading }}</h2>
+        {% endif %}
+        <div class="gift-landing__featured-grid">
+          {% for block in section.blocks %}
+            {% if block.type == 'featured_link' and block.settings.title != blank %}
+              <article class="gift-landing__feature" {{ block.shopify_attributes }}>
+                {% if block.settings.image != blank %}
+                  <a href="{{ block.settings.link_url | default: '#' }}" class="gift-landing__feature-image" aria-label="{{ block.settings.title | escape }}">
+                    <img src="{{ block.settings.image | image_url: width: 700 }}" alt="{{ block.settings.image.alt | default: block.settings.title | escape }}" loading="lazy" width="700" height="525">
+                  </a>
+                {% endif %}
+                {% if block.settings.eyebrow != blank %}
+                  <div class="gift-landing__feature-eyebrow">{{ block.settings.eyebrow }}</div>
+                {% endif %}
+                <h3>{{ block.settings.title }}</h3>
+                {% if block.settings.text != blank %}
+                  <p>{{ block.settings.text }}</p>
+                {% endif %}
+                {% if block.settings.link_label != blank and block.settings.link_url != blank %}
+                  <a class="gift-landing__text-link" href="{{ block.settings.link_url }}">{{ block.settings.link_label }}</a>
+                {% endif %}
+              </article>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="gift-landing__split">
+      {% if section.settings.why_heading != blank or section.settings.why_text != blank %}
+        <div class="gift-landing__panel">
+          {% if section.settings.why_heading != blank %}<h2>{{ section.settings.why_heading }}</h2>{% endif %}
+          {% if section.settings.why_text != blank %}<p>{{ section.settings.why_text }}</p>{% endif %}
+        </div>
+      {% endif %}
+      {% if section.settings.personalization_heading != blank or section.settings.personalization_text != blank %}
+        <div class="gift-landing__panel">
+          {% if section.settings.personalization_heading != blank %}<h2>{{ section.settings.personalization_heading }}</h2>{% endif %}
+          {% if section.settings.personalization_text != blank %}<p>{{ section.settings.personalization_text }}</p>{% endif %}
+        </div>
+      {% endif %}
+      {% if section.settings.gift_details_heading != blank or section.settings.gift_details_text != blank %}
+        <div class="gift-landing__panel">
+          {% if section.settings.gift_details_heading != blank %}<h2>{{ section.settings.gift_details_heading }}</h2>{% endif %}
+          {% if section.settings.gift_details_text != blank %}<p>{{ section.settings.gift_details_text }}</p>{% endif %}
+        </div>
+      {% endif %}
+      {% if section.settings.buying_guide_heading != blank or section.settings.buying_guide_text != blank %}
+        <div class="gift-landing__panel">
+          {% if section.settings.buying_guide_heading != blank %}<h2>{{ section.settings.buying_guide_heading }}</h2>{% endif %}
+          {% if section.settings.buying_guide_text != blank %}<p>{{ section.settings.buying_guide_text }}</p>{% endif %}
+        </div>
+      {% endif %}
+    </div>
+
+    {% assign question_count = 0 %}
+    {% for block in section.blocks %}
+      {% if block.type == 'question' and block.settings.question != blank and block.settings.answer != blank %}
+        {% assign question_count = question_count | plus: 1 %}
+      {% endif %}
+    {% endfor %}
+
+    {% if question_count > 0 %}
+      <div class="gift-landing__questions">
+        {% if section.settings.questions_heading != blank %}
+          <h2>{{ section.settings.questions_heading }}</h2>
+        {% endif %}
+        <div class="gift-landing__question-list">
+          {% for block in section.blocks %}
+            {% if block.type == 'question' and block.settings.question != blank and block.settings.answer != blank %}
+              <details class="gift-landing__question" {{ block.shopify_attributes }}>
+                <summary>{{ block.settings.question }}</summary>
+                <p>{{ block.settings.answer }}</p>
+              </details>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% assign link_count = 0 %}
+    {% for block in section.blocks %}
+      {% if block.type == 'internal_link' and block.settings.label != blank and block.settings.url != blank %}
+        {% assign link_count = link_count | plus: 1 %}
+      {% endif %}
+    {% endfor %}
+
+    {% if link_count > 0 %}
+      <nav class="gift-landing__links" aria-label="Related gift links">
+        {% if section.settings.links_heading != blank %}
+          <h2>{{ section.settings.links_heading }}</h2>
+        {% endif %}
+        <div class="gift-landing__link-list">
+          {% for block in section.blocks %}
+            {% if block.type == 'internal_link' and block.settings.label != blank and block.settings.url != blank %}
+              <a href="{{ block.settings.url }}" {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </nav>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  .gift-landing {
+    background: var(--color-bg);
+  }
+  .gift-landing__hero {
+    max-width: 860px;
+    margin: 0 auto 2rem;
+    text-align: center;
+  }
+  .gift-landing__eyebrow,
+  .gift-landing__feature-eyebrow {
+    color: var(--color-text-light);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+  }
+  .gift-landing__hero h1 {
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.1;
+    margin: 0;
+  }
+  .gift-landing__subheading {
+    color: var(--color-text-light);
+    font-size: 1.05rem;
+    line-height: 1.75;
+    margin: 1rem auto 0;
+    max-width: 760px;
+  }
+  .gift-landing__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+  }
+  .gift-landing__button {
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    font-family: var(--font-heading);
+    font-size: 0.92rem;
+    font-weight: 700;
+    justify-content: center;
+    padding: 0.85rem 1.3rem;
+    text-decoration: none;
+  }
+  .gift-landing__button--primary {
+    background: var(--color-primary);
+    color: #fff;
+  }
+  .gift-landing__button--secondary {
+    background: #fff;
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+  }
+  .gift-landing__intro {
+    color: var(--color-text-light);
+    line-height: 1.75;
+    margin: 0 auto 2rem;
+    max-width: 820px;
+    text-align: center;
+  }
+  .gift-landing__intro p,
+  .gift-landing__page-content p {
+    margin: 0.35rem 0 0;
+  }
+  .gift-landing__band,
+  .gift-landing__questions,
+  .gift-landing__links {
+    margin-top: 2.25rem;
+  }
+  .gift-landing__band h2,
+  .gift-landing__questions h2,
+  .gift-landing__links h2 {
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    margin: 0 0 1rem;
+    text-align: center;
+  }
+  .gift-landing__featured-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .gift-landing__feature,
+  .gift-landing__panel,
+  .gift-landing__question {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: #fff;
+  }
+  .gift-landing__feature {
+    overflow: hidden;
+    padding: 1rem;
+  }
+  .gift-landing__feature-image {
+    background: var(--color-surface);
+    display: block;
+    margin: -1rem -1rem 1rem;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+  }
+  .gift-landing__feature-image img {
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+  .gift-landing__feature h3,
+  .gift-landing__panel h2 {
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    margin: 0;
+  }
+  .gift-landing__feature p,
+  .gift-landing__panel p,
+  .gift-landing__question p {
+    color: var(--color-text-light);
+    font-size: 0.92rem;
+    line-height: 1.7;
+    margin: 0.45rem 0 0;
+  }
+  .gift-landing__text-link {
+    color: var(--color-text);
+    display: inline-block;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-top: 0.8rem;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .gift-landing__split {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 2.25rem;
+  }
+  .gift-landing__panel {
+    padding: 1.1rem;
+  }
+  .gift-landing__question-list {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0 auto;
+    max-width: 860px;
+  }
+  .gift-landing__question {
+    padding: 0.95rem 1.05rem;
+  }
+  .gift-landing__question summary {
+    color: var(--color-text);
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-weight: 700;
+  }
+  .gift-landing__link-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    justify-content: center;
+  }
+  .gift-landing__link-list a {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 0.7rem 1rem;
+    text-decoration: none;
+  }
+  @media (max-width: 768px) {
+    .gift-landing__featured-grid,
+    .gift-landing__split {
+      grid-template-columns: 1fr;
+    }
+    .gift-landing__hero {
+      text-align: left;
+    }
+    .gift-landing__actions,
+    .gift-landing__link-list {
+      justify-content: flex-start;
+    }
+    .gift-landing__intro {
+      text-align: left;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Gift Landing Page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "VIOLA Leather Gifts"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Hero heading",
+      "default": "Personalized Handmade Leather Gifts in Egypt"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Hero subheading",
+      "default": "Discover VIOLA leather wallets, card holders, passport covers, laptop sleeves, and gift boxes crafted for men and personalized with engraving, photo cards, and thoughtful packaging."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro paragraph",
+      "default": "Choose a meaningful leather gift that fits his daily routine, style, and occasion."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_page_content",
+      "label": "Show Shopify page content",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "primary_cta_text",
+      "label": "Primary CTA text",
+      "default": "Shop best sellers"
+    },
+    {
+      "type": "url",
+      "id": "primary_cta_link",
+      "label": "Primary CTA link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_cta_text",
+      "label": "Secondary CTA text",
+      "default": "View gift boxes"
+    },
+    {
+      "type": "url",
+      "id": "secondary_cta_link",
+      "label": "Secondary CTA link"
+    },
+    {
+      "type": "text",
+      "id": "featured_heading",
+      "label": "Featured product/collection heading",
+      "default": "Best products for this gift"
+    },
+    {
+      "type": "text",
+      "id": "why_heading",
+      "label": "Why VIOLA heading",
+      "default": "Why VIOLA"
+    },
+    {
+      "type": "textarea",
+      "id": "why_text",
+      "label": "Why VIOLA text",
+      "default": "VIOLA creates premium handmade leather gifts in Egypt for men who use them every day."
+    },
+    {
+      "type": "text",
+      "id": "personalization_heading",
+      "label": "Personalization heading",
+      "default": "Personalization options"
+    },
+    {
+      "type": "textarea",
+      "id": "personalization_text",
+      "label": "Personalization text",
+      "default": "Add names, initials, short messages, engraving, photo cards, or gift-box details where available on selected products."
+    },
+    {
+      "type": "text",
+      "id": "gift_details_heading",
+      "label": "Gift box / engraving heading",
+      "default": "Gift box, engraving, and photo cards"
+    },
+    {
+      "type": "textarea",
+      "id": "gift_details_text",
+      "label": "Gift box / engraving text",
+      "default": "Create a more personal gift with thoughtful packaging and custom details where available."
+    },
+    {
+      "type": "text",
+      "id": "buying_guide_heading",
+      "label": "Buying guide heading",
+      "default": "Buying guide"
+    },
+    {
+      "type": "textarea",
+      "id": "buying_guide_text",
+      "label": "Buying guide text",
+      "default": "Choose the gift based on daily use, style, personalization, and whether you want a ready-to-gift presentation."
+    },
+    {
+      "type": "text",
+      "id": "questions_heading",
+      "label": "Visible questions heading",
+      "default": "Helpful questions"
+    },
+    {
+      "type": "text",
+      "id": "links_heading",
+      "label": "Internal links heading",
+      "default": "Explore related gifts"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "featured_link",
+      "name": "Featured product/collection",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Leather wallets"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "A practical handmade leather gift for everyday use."
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": "Shop now"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link URL"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "name": "Visible question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Can I personalize the gift?"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer",
+          "default": "Selected products can include engraving, names, initials, or photo cards depending on the item."
+        }
+      ]
+    },
+    {
+      "type": "internal_link",
+      "name": "Internal link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Wallets"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Gift Landing Page",
+      "blocks": [
+        {
+          "type": "featured_link"
+        },
+        {
+          "type": "featured_link"
+        },
+        {
+          "type": "internal_link"
+        },
+        {
+          "type": "question"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
